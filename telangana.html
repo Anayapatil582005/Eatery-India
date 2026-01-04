@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telangana's Culinary Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e5e5e5 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #138808, #FFFFFF);
+            color: #138808;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #138808;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: #138808;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FF9933;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF9933;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://www.godigit.com/content/dam/godigit/directportal/en/contenthm/hyderabad-telangana.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #138808;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #FFFFFF;
+        }
+        
+        .btn:hover {
+            background: #0E6F06;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #138808;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #138808;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .telangana-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #eef6ed;
+        }
+        
+        .telangana-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #FFFFFF;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1.5px solid #e8eee8;
+            font-size: 1rem;
+            color: #138808;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+           
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .district:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: #FF9933;
+            box-shadow: 0 4px 10px rgba(255, 153, 51, 0.3);
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #efeeee;
+            font-size: 1.05rem;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #138808;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #138808;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #FF9933;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #e5ffe5;
+            color: #138808;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #138808, #FFFFFF);
+            color: #138808;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #FFFFFF;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .telangana-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .telangana-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .telangana-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .telangana-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .telangana-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .telangana-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .telangana-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .telangana-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                min-width: 60px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Telangana Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Telangana's Royal Flavors</h1>
+            <p>Explore the rich and spicy cuisine from the land of Nizams</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Telangana's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="telangana-map-container">
+                <img src="C:\Users\anaya patil\Downloads\telangana-state-map-administrative-division-india-vector-illustration_601298-19273.avif" alt="Telangana Map" class="telangana-map-img">
+                <!-- Most Famous Food Districts of Telangana -->
+                <div class="district" style="top:60%; left:27%;" data-district="hyderabad">Hyderabad</div>
+                <div class="district" style="top:65%; left:60%;" data-district="karimnagar">Karimnagar</div>
+                <div class="district" style="top:55%; left:50%;" data-district="warangal-urban">Warangal Urban</div>
+                <div class="district" style="top:45%; left:40%;" data-district="warangal-rural">Warangal Rural</div>
+                <div class="district" style="top:30%; left:55%;" data-district="khammam">Khammam</div>
+                <div class="district" style="top:25%; left:48%;" data-district="komaram-bheem">Komaram Bheem</div>
+                <div class="district" style="top:35%; left:40%;" data-district="nirmal">Nirmal</div>
+                <div class="district" style="top:80%; left:30%;" data-district="medchal-malkajgiri">Medchal-Malkajgiri</div>
+
+<!-- District Tooltips for Famous Food Destinations -->
+<div id="hyderabad-tooltip" class="tooltip">
+    <img src="https://1.bp.blogspot.com/-3atUVHlsE0U/YIcgH7jHOCI/AAAAAAAASIE/1TxRFFlU5qEK-X7iZry8oQq6f8BivC9DgCLcBGAsYHQ/s1200/Biryani-1.jpg" alt="Hyderabadi Biryani">
+    <h3>Hyderabadi Biryani</h3>
+    <p>World-famous dum-cooked biryani with layers of rice and marinated meat, the crown jewel of Telangana cuisine.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Basmati rice</li>
+            <li>Mutton/Chicken</li>
+            <li>Saffron</li>
+            <li>Mint</li>
+            <li>Special biryani masala</li>
+        </ul>
+    </div>
+</div>
+
+<div id="karimnagar-tooltip" class="tooltip">
+    <img src="https://static.trip101.com/paragraph_media/pictures/001/830/133/large/800px-The_art_of__BIRYANI_.jpg?1585042700" alt="Karimnagar Biryani">
+    <h3>Karimnagar Biryani</h3>
+    <p>Fragrant biryani with a distinct flavor profile, known for its unique spice blend and cooking style.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Basmati rice</li>
+            <li>Mutton/Chicken</li>
+            <li>Mint</li>
+            <li>Coriander</li>
+            <li>Special biryani masala</li>
+        </ul>
+    </div>
+</div>
+
+<div id="warangal-urban-tooltip" class="tooltip">
+    <img src="https://www.hyderabadiruchulu.com/wp-content/uploads/2018/01/Kakarakaya-Pulusu.jpg" alt="Warangal Urban Kakarakaya Pulusu">
+    <h3>Kakarakaya Pulusu</h3>
+    <p>Bitter gourd stew cooked with tamarind and spices, balancing bitter and tangy flavors perfectly.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Bitter gourd</li>
+            <li>Tamarind</li>
+            <li>Jaggery</li>
+            <li>Red chilies</li>
+            <li>Mustard seeds</li>
+        </ul>
+    </div>
+</div>
+
+<div id="warangal-rural-tooltip" class="tooltip">
+    <img src="https://www.awesomecuisine.com/wp-content/uploads/2007/11/Gongura-Mamsam.jpg" alt="Warangal Rural Gongura Mamsam">
+    <h3>Gongura Mamsam</h3>
+    <p>Spicy mutton curry with sorrel leaves that creates a perfect harmony of tangy and meaty flavors.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Mutton</li>
+            <li>Gongura leaves</li>
+            <li>Red chilies</li>
+            <li>Garlic</li>
+            <li>Coriander</li>
+        </ul>
+    </div>
+</div>
+
+<div id="khammam-tooltip" class="tooltip">
+    <img src="https://i.ytimg.com/vi/1bjy11nsAuk/oar2.jpg?sqp=-oaymwEkCJUDENAFSFqQAgHyq4qpAxMIARUAAAAAJQAAyEI9AICiQ3gB&rs=AOn4CLA74i3WRV2evTHqaZHLkQRf8UVllw" alt="Khammam Royal Biryani">
+    <h3>Khammam Biryani</h3>
+    <p>Royal-style biryani with a unique blend of spices, influenced by the region's historic kitchens.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Basmati rice</li>
+            <li>Mutton/Chicken</li>
+            <li>Mint</li>
+            <li>Coriander</li>
+            <li>Special biryani masala</li>
+        </ul>
+    </div>
+</div>
+
+<div id="komaram-bheem-tooltip" class="tooltip">
+    <img src="https://thetravelb.com/wp-content/uploads/2022/07/Bamboo-chicken.jpg" alt="Komaram Bheem Bamboo Chicken">
+    <h3>Bamboo Chicken</h3>
+    <p>Chicken cooked inside bamboo shoots with tribal spices, giving it a unique smoky flavor.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Chicken</li>
+            <li>Bamboo shoots</li>
+            <li>Red chilies</li>
+            <li>Garlic</li>
+            <li>Turmeric</li>
+        </ul>
+    </div>
+</div>
+
+<div id="nirmal-tooltip" class="tooltip">
+    <img src="https://as2.ftcdn.net/v2/jpg/02/28/09/09/1000_F_228090910_FXdpBPsVrtThiRRzvcop0Zsk4rBE8PlD.jpg" alt="Nirmal Sweets">
+    <h3>Nirmal Sweets</h3>
+    <p>Exquisite sweet treats famous for their craftsmanship and unique flavors, a legacy of Nirmal town.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Milk</li>
+            <li>Sugar</li>
+            <li>Ghee</li>
+            <li>Cardamom</li>
+            <li>Saffron</li>
+        </ul>
+    </div>
+</div>
+
+<div id="medchal-malkajgiri-tooltip" class="tooltip">
+    <img src="https://www.thedeliciouscrescent.com/wp-content/uploads/2020/08/Haleem-6.jpg" alt="Medchal-Malkajgiri Haleem">
+    <h3>Haleem</h3>
+    <p>Slow-cooked wheat and meat porridge that's a Ramadan specialty, rich in flavors and textures.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Wheat</li>
+            <li>Mutton</li>
+            <li>Lentils</li>
+            <li>Ghee</li>
+            <li>Special spices</li>
+        </ul>
+    </div>
+</div>
+               
+</section>
+
+    <footer>
+        <div class="container">
+            <p></p>
+            <p>From Nizami delicacies to tribal specialties - experience Telangana's culinary diversity</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.telangana-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust position if tooltip goes outside map container
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                // Check for overlapping tooltips
+                if (activeTooltip) {
+                    const activeRect = activeTooltip.getBoundingClientRect();
+                    const activeTop = activeRect.top - mapRect.top;
+                    const activeLeft = activeRect.left - mapRect.left;
+                    
+                    // If new tooltip would overlap with active one, adjust position
+                    if (!(left > activeLeft + activeRect.width || 
+                          left + tooltipRect.width < activeLeft ||
+                          top > activeTop + activeRect.height ||
+                          top + tooltipRect.height < activeTop)) {
+                        // Move the new tooltip to the opposite side
+                        if (top < mapRect.height / 2) {
+                            top = districtRect.bottom - mapRect.top + 10;
+                        } else {
+                            top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                        }
+                    }
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

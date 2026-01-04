@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himachal Pradesh's Culinary Map | Signature Dishes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f4e9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #5fe009, #efeeec);
+            color: rgb(14, 11, 11);
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #12110f;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: #080807;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffd700;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://wallpaperaccess.com/full/2185163.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #fff8e5;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            color: #f0e6d2;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #56d109;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #28f708;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            background: #24e607;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #d4b483;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: #f9f5ec;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #1b1815;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #181512;
+            font-size: 1.1rem;
+        }
+        
+        .hp-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 1px solid #e0d6c2;
+            background-color: #fffaf0;
+        }
+        
+        .hp-map-img {
+            width: 100%;
+            height: auto;
+            border: 2px solid #f1eaea;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .region {
+            position: absolute;
+            background: rgba(255,248,230,0.3);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1px solid rgba(243, 242, 241, 0.947);
+            font-size: 0.95rem;
+            color: #10130f;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .region:hover {
+            background: #fff8e5;
+            color: #080a0a;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translate(-50%, -50%) scale(1.1);
+            border-color: #eff0ee;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fffaf0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 320px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 1px solid #e0d6c2;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #110d0a;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #1c1715;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1rem;
+            color: #101313;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #3fdc06;
+            color: #1d1209;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #4be708, #f5f6f6);
+            color: #140e04;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #111111;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hp-map-container {
+                padding: 1.5rem;
+            }
+            
+            .region {
+                font-size: 0.85rem;
+                padding: 6px 14px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .region {
+                font-size: 0.8rem;
+                padding: 5px 12px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Himachal Pradesh Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Regions</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Himachal's Culinary Treasures</h1>
+            <p>"Himachal is where the hills embrace you and the air smells of pine and prayer.
+Come for the valleys, stay for the serenity that calms your spirit."</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Himachal Pradesh's Signature Dishes</h2>
+                <p>Hover or tap on regions to discover their culinary specialties</p>
+            </div>
+            
+            <div class="hp-map-container">
+                <!-- Replace with your Himachal Pradesh map image -->
+                <img src="C:\Users\anaya patil\Downloads\Screenshot 2025-08-07 212356.png" alt="Himachal Pradesh Map" class="hp-map-img">
+                
+                <!-- Regions of Himachal Pradesh -->
+                <div class="region" style="top:30%; left:30%;" data-region="shimla">Shimla</div>
+                <div class="region" style="top:50%; left:40%;" data-region="kullu">Kullu</div>
+                <div class="region" style="top:60%; left:25%;" data-region="kangra">Kangra</div>
+                <div class="region" style="top:40%; left:50%;" data-region="manali">Manali</div>
+                <div class="region" style="top:70%; left:45%;" data-region="dharamshala">Dharamshala</div>
+                <div class="region" style="top:20%; left:40%;" data-region="kinnaur">Kinnaur</div>
+                <div class="region" style="top:55%; left:60%;" data-region="chamba">Chamba</div>
+                <div class="region" style="top:35%; left:20%;" data-region="solan">Solan</div>
+                <div class="region" style="top:65%; left:35%;" data-region="mandi">Mandi</div>
+                <div class="region" style="top:45%; left:65%;" data-region="lahaul-spiti">Lahaul-Spiti</div>
+                <div class="region" style="top:25%; left:25%;" data-region="sirmaur">Sirmaur</div>
+                <div class="region" style="top:75%; left:55%;" data-region="bilaspur">Bilaspur</div>
+                <div class="region" style="top:40%; left:35%;" data-region="hamirpur">Hamirpur</div>
+                <div class="region" style="top:50%; left:25%;" data-region="una">Una</div>
+                
+                <!-- Region Tooltips -->
+                <div id="shimla-tooltip" class="tooltip">
+                    <img src="https://www.beingpahadia.com/wp-content/uploads/2020/06/65161657_386313105352421_7489683298599119918_n-828x1024.jpg" alt="Siddu">
+                    <h3>Siddu</h3>
+                    <p>Traditional steamed bread stuffed with walnuts or poppy seeds, a specialty of Shimla region.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Wheat Flour</li>
+                            <li>Walnuts</li>
+                            <li>Poppy Seeds</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kullu-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prod/articles/1bosxa3rwsg.webp" alt="Aktori">
+                    <h3>Aktori</h3>
+                    <p>Buckwheat pancake cooked during festivals in Kullu valley, often served with honey or ghee.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Buckwheat Flour</li>
+                            <li>Honey</li>
+                            <li>Ghee</li>
+                            <li>Cardamom</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kangra-tooltip" class="tooltip">
+                    <img src="https://www.dishnthekitchen.com/wp-content/uploads/2013/01/2013-01-19-12-58-07.jpg" alt="Chana Madra">
+                    <h3>Chana Madra</h3>
+                    <p>Creamy chickpea curry cooked in yogurt base, a Kangra specialty often served at weddings.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Cumin</li>
+                            <li>Coriander</li>
+                            <li>Turmeric</li>
+                            <li>Garam Masala</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="manali-tooltip" class="tooltip">
+                    <img src="https://www.fabhotels.com/blog/wp-content/uploads/2022/07/bhey-min-768x432.jpg" alt="Bhey">
+                    <h3>Bhey</h3>
+                    <p>Spicy lotus stems cooked with ginger and garlic, a popular dish in Manali.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Ginger</li>
+                            <li>Garlic</li>
+                            <li>Red Chili</li>
+                            <li>Coriander Powder</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="dharamshala-tooltip" class="tooltip">
+                    <img src="https://static.vecteezy.com/system/resources/previews/037/986/408/non_2x/tibetian-cuisine-thenthuk-with-beef-photo.jpg" alt="Thenthuk">
+                    <h3>Thenthuk</h3>
+                    <p>Tibetan hand-pulled noodle soup with vegetables, popular in Dharamshala's Tibetan community.</p>
+                    <div class="spices">
+                        <h4>Key Flavors:</h4>
+                        <ul>
+                            <li>Garlic</li>
+                            <li>Ginger</li>
+                            <li>Sichuan Pepper</li>
+                            <li>Spring Onions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kinnaur-tooltip" class="tooltip">
+                    <img src="https://i.ytimg.com/vi/x87BA5ZzWMg/maxresdefault.jpg" alt="Chha Gosht">
+                    <h3>Chha Gosht</h3>
+                    <p>Marinated lamb cooked in gram flour gravy, a Kinnauri delicacy with unique mountain flavors.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Gram Flour</li>
+                            <li>Coriander</li>
+                            <li>Cumin</li>
+                            <li>Mountain Herbs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="chamba-tooltip" class="tooltip">
+                    <img src="https://gayathriscookspot.com/wp-content/uploads/2019/03/Meetha-Bhat-3.jpg" alt="Mitha Bhaat">
+                    <h3>Mitha Bhaat</h3>
+                    <p>Sweet rice dish with dry fruits, a Chamba specialty often served during festivals.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice</li>
+                            <li>Jaggery</li>
+                            <li>Cardamom</li>
+                            <li>Dry Fruits</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="solan-tooltip" class="tooltip">
+                    <img src="https://c.ndtvimg.com/2023-05/8fkuk11o_poori_625x300_25_May_23.jpg?im=FaceCrop" alt="Babru">
+                    <h3>Babru</h3>
+                    <p>Himachali version of kachori stuffed with black gram paste, a Solan street food favorite.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Black Gram</li>
+                            <li>Wheat Flour</li>
+                            <li>Cumin</li>
+                            <li>Coriander</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="mandi-tooltip" class="tooltip">
+                    <img src="https://instahimachal.com/wp-content/uploads/2023/01/Siddu-Food-in-Manali-Blog-Himachal-Pradesh-Insta-Himachal-1200-%C3%97-675px-1-1024x576.webp" alt="Siddu">
+                   
+                    <h3>Siddu</h3>
+                    <p>Steamed bread with walnut or poppy seed stuffing, a Mandi valley specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Wheat Flour</li>
+                            <li>Walnuts</li>
+                            <li>Poppy Seeds</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="lahaul-spiti-tooltip" class="tooltip">
+                    <img src="https://cdn.vox-cdn.com/thumbor/GO_9pfsiHVBx1QnDmksUa-qfofE=/0x0:4124x2842/1820x1213/filters:focal(1733x1092:2391x1750)/cdn.vox-cdn.com/uploads/chorus_image/image/69417084/VICTA_EATER_TINGMOMO_HORIZONTAL_SOLO.0.jpg" alt="Tingmo with Chhang">
+                    <h3>Tingmo with Chhang</h3>
+                    <p>Steamed Tibetan bread served with local barley beer, a Lahaul-Spiti staple.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Barley Flour</li>
+                            <li>Yeast</li>
+                            <li>Barley</li>
+                            <li>Mountain Herbs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="sirmaur-tooltip" class="tooltip">
+                    <img src="https://d2f0ora2gkri0g.cloudfront.net/4e/7e/4e7ec15a-0359-4c45-85f9-ae552547e95e.jpg" alt="Siddu">
+                    <h3>Chamba Meat</h3>
+                    <p>Slow-cooked meat with local spices, a Sirmaur specialty with rich flavors.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mutton</li>
+                            <li>Mustard Oil</li>
+                            <li>Local Herbs</li>
+                            <li>Garlic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bilaspur-tooltip" class="tooltip">
+                    <img src="https://c.ndtvimg.com/2023-04/5lot99jg_bhindi-kadhi-2_625x300_04_April_23.jpg?im=FaceCrop,algorithm=dnn,width=620,height=350" alt="Bilaspuri Kadi">
+                    <h3>Bilaspuri Kadi</h3>
+                    <p>Tangy yogurt-based curry with besan dumplings, a Bilaspur comfort food.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Yogurt</li>
+                            <li>Besan</li>
+                            <li>Turmeric</li>
+                            <li>Cumin</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="hamirpur-tooltip" class="tooltip">
+                    <img src="https://rustictadka.com/wp-content/uploads/2024/06/1-kaddu-ki-sabzi-khatta-meetha-kaddu-sweet-sour-pumpkin-curry-vegan-vegetarian-easy-quick-simple-nutritious-healthy-lunch-dinner-side-dish-lal-bhopla-bhaji-.png" alt="Khatta">
+                    <h3>Khatta</h3>
+                    <p>Sour and spicy dish made with gourd or pumpkin, a Hamirpur specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Pumpkin</li>
+                            <li>Tamarind</li>
+                            <li>Jaggery</li>
+                            <li>Cumin</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="una-tooltip" class="tooltip">
+                    <img src="https://static.india.com/wp-content/uploads/2024/08/FEATURE-IMAGE-7-1.jpg" alt="Siddu">
+                    <h3>Khatta Meat</h3>
+                    <p>Tangy meat curry with local spices, a Una district specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mutton</li>
+                            <li>Tamarind</li>
+                            <li>Mustard Seeds</li>
+                            <li>Coriander</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Himachal Pradesh Food Map | Celebrating Pahari Cuisine</p>
+            <p>Explore the rich culinary heritage of the Himalayas</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const regions = document.querySelectorAll('.region');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, region) {
+                const regionRect = region.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.hp-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = regionRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = regionRect.left - mapRect.left + (regionRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                if (top < 10) {
+                    top = regionRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(region) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const regionId = region.getAttribute('data-region');
+                const tooltip = document.getElementById(`${regionId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, region);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(region) {
+                const regionId = region.getAttribute('data-region');
+                const tooltip = document.getElementById(`${regionId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            regions.forEach(region => {
+                region.addEventListener('mouseenter', () => showTooltip(region));
+                region.addEventListener('mouseleave', () => hideTooltip(region));
+                
+                region.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const regionId = e.target.getAttribute('data-region');
+                    const tooltip = document.getElementById(`${regionId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('region') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const regionId = activeTooltip.id.replace('-tooltip', '');
+                    const region = document.querySelector(`[data-region="${regionId}"]`);
+                    if (region) {
+                        positionTooltip(activeTooltip, region);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

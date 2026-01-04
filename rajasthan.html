@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajasthan's Culinary Delights | 15 Districts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff8f0 0%, #f5f5f5 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #FF9933, #003366);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #eff6ee;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #e8f1e7;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://www.tusktravel.com/blog/wp-content/uploads/2022/02/Rajasthan-in-March.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #003366;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #FF9933;
+        }
+        
+        .btn:hover {
+            background: #002244;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #003366;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #FF9933;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .rajasthan-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #dfe2e6;
+        }
+        
+        .rajasthan-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #f0edea;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 2px solid #e9efe9;
+            font-size: 1.1rem;
+            color: #003366;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+           
+        }
+        
+        .district:hover {
+            background: rgba(255, 255, 255, 0.6);
+            color: #FF9933;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+            transform: translate(-50%, -50%) scale(1.1);
+            border-color: #e9e3de;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #003366;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #003366;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #FF9933;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #d4edda;
+            color: #003366;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #003366, #FF9933);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #138808;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .rajasthan-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .rajasthan-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .rajasthan-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .rajasthan-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 1rem;
+                padding: 8px 18px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .rajasthan-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .rajasthan-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 14px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .rajasthan-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .rajasthan-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 12px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Rajasthan Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Rajasthan's Royal Cuisine</h1>
+            <p>Explore the vibrant flavors from the land of kings and deserts</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Rajasthan's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="rajasthan-map-container">
+                <img src="C:\Users\anaya patil\Downloads\rajasthan-state-map-administrative-division-of-india-illustration-vector.jpg" alt="Rajasthan Map" class="rajasthan-map-img">
+                
+                <!-- 15 Districts of Rajasthan -->
+                <div class="district" style="top:25%; left:50%;" data-district="jaipur">Jaipur</div>
+                <div class="district" style="top:40%; left:30%;" data-district="jodhpur">Jodhpur</div>
+                <div class="district" style="top:60%; left:40%;" data-district="udaipur">Udaipur</div>
+                <div class="district" style="top:33%; left:42%;" data-district="bikaner">Bikaner</div>
+                <div class="district" style="top:45%; left:45%;" data-district="ajmer">Ajmer</div>
+                <div class="district" style="top:55%; left:30%;" data-district="ganganagar">Sri Ganganagar</div>
+                <div class="district" style="top:48%; left:25%;" data-district="jaisalmer">Jaisalmer</div>
+                <div class="district" style="top:35%; left:60%;" data-district="alwar">Alwar</div>
+                <div class="district" style="top:50%; left:65%;" data-district="bharatpur">Bharatpur</div>
+                <div class="district" style="top:65%; left:50%;" data-district="chittorgarh">Chittorgarh</div>
+                <div class="district" style="top:62%; left:65%;" data-district="kota">Kota</div>
+                <div class="district" style="top:75%; left:49%;" data-district="banswara">Banswara</div>
+                <div class="district" style="top:55%; left:55%;" data-district="bhilwara">Bhilwara</div>
+                <div class="district" style="top:40%; left:55%;" data-district="tonk">Tonk</div>
+                <div class="district" style="top:65%; left:35%;" data-district="pali">Pali</div>
+
+                <!-- District Tooltips -->
+                <div id="jaipur-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prod/recipe_images/transcribe/dinner/Rajasthani-Dal-Bati-Churma.webp" alt="Dal Baati Churma">
+                    <h3>Dal Baati Churma</h3>
+                    <p>The iconic dish of Rajasthan - baked wheat balls (baati) served with lentil curry (dal) and sweet crumbled wheat dessert (churma). A complete meal that represents Rajasthani hospitality.</p>
+                    <div class="spices">
+                        <h4>Key Spices & Ingredients:</h4>
+                        <ul>
+                            <li>Whole wheat flour</li>
+                            <li>Ghee</li>
+                            <li>Moong dal</li>
+                            <li>Chana dal</li>
+                            <li>Asafoetida</li>
+                            <li>Cumin seeds</li>
+                            <li>Coriander powder</li>
+                            <li>Red chili powder</li>
+                            <li>Turmeric</li>
+                            <li>Jaggery</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="jodhpur-tooltip" class="tooltip">
+                    <img src="https://speakingaloud.in/wp-content/uploads/2022/10/Mewa-Mawa-Kachori-for-Diwali.jpg" alt="Mawa Kachori">
+                    <h3>Mawa Kachori</h3>
+                    <p>Jodhpur's famous sweet - flaky pastry stuffed with sweetened khoya (mawa) and dry fruits, deep-fried and dipped in sugar syrup. A royal dessert from the Blue City.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Khoya (mawa)</li>
+                            <li>Cardamom powder</li>
+                            <li>Sugar</li>
+                            <li>Pistachios</li>
+                            <li>Almonds</li>
+                            <li>Refined flour</li>
+                            <li>Ghee</li>
+                            <li>Saffron</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="udaipur-tooltip" class="tooltip">
+                    <img src="https://www.ruchiskitchen.com/wp-content/uploads/2015/06/gatte_ki_sabzi_recipe_2.jpg" alt="Gatte Ki Sabzi">
+                    <h3>Gatte Ki Sabzi</h3>
+                    <p>Udaipur's signature dish - gram flour dumplings (gatte) cooked in spicy yogurt gravy. This vegetarian delight is a staple in Mewari cuisine.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Besan (gram flour)</li>
+                            <li>Curd</li>
+                            <li>Coriander powder</li>
+                            <li>Turmeric</li>
+                            <li>Red chili powder</li>
+                            <li>Asafoetida</li>
+                            <li>Mustard seeds</li>
+                            <li>Cumin seeds</li>
+                            <li>Fenugreek seeds</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bikaner-tooltip" class="tooltip">
+                    <img src="https://shudhnamkeen.com/wp-content/uploads/2020/11/1-copy.jpg" alt="Bikaneri Bhujia">
+                    <h3>Bikaneri Bhujia</h3>
+                    <p>Crispy snack made from gram flour and spices, Bikaner's famous export. The thin, noodle-like snack is known for its spicy taste and long shelf life.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Gram flour</li>
+                            <li>Black pepper</li>
+                            <li>Ajwain (carom seeds)</li>
+                            <li>Red chili powder</li>
+                            <li>Asafoetida</li>
+                            <li>Mango powder</li>
+                            <li>Edible oil</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ajmer-tooltip" class="tooltip">
+                    <img src="https://img.freepik.com/premium-photo/sohan-halwa-halva-popular-sweet-recipe-from-ajmer-india-served-plate_466689-71348.jpg" alt="Sohan Halwa">
+                    <h3>Ajmeri Sohan Halwa</h3>
+                    <p>Dense sweet confection made from wheat, milk and sugar, flavored with cardamom. This rich dessert is especially popular during festivals.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Wheat flour</li>
+                            <li>Milk</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Ghee</li>
+                            <li>Almonds</li>
+                            <li>Pistachios</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ganganagar-tooltip" class="tooltip">
+                    <img src="https://www.tastingtable.com/img/gallery/17-must-try-north-indian-mithai/l-intro-1672669787.jpg" alt="Ganganagar Ki Mithai">
+                    <h3>Ganganagar Ki Mithai</h3>
+                    <p>Special sweet made from milk solids and sugar, a specialty of Sri Ganganagar district. Known for its rich texture and delicate flavor.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Khoya</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Saffron</li>
+                            <li>Pistachios</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="jaisalmer-tooltip" class="tooltip">
+                    <img src="https://rajwadigauravrestaurant.com/wp-content/uploads/2024/10/Ker-Sangri-Ki-Sabzi.jpg" alt="Ker Sangri">
+                    <h3>Ker Sangri</h3>
+                    <p>Jaisalmer's desert specialty - dried berries (ker) and beans (sangri) cooked with spices. This unique dish was born from the scarcity of fresh vegetables in the desert.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Ker (Capparis decidua)</li>
+                            <li>Sangri (Prosopis cineraria)</li>
+                            <li>Mustard oil</li>
+                            <li>Red chili powder</li>
+                            <li>Coriander powder</li>
+                            <li>Turmeric</li>
+                            <li>Amchur (dry mango powder)</li>
+                            <li>Fennel seeds</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="alwar-tooltip" class="tooltip">
+                    <img src="https://www.mygingergarlickitchen.com/wp-content/rich-markup-images/16x9/16x9-indian-milk-cake.jpg" alt="Alwar Ka Mawa">
+                    <h3>Alwar Ka Mawa</h3>
+                    <p>Milk-based sweet similar to kalakand, Alwar's famous delicacy. This dense, fudge-like sweet is made by reducing milk for hours.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Milk solids</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Saffron</li>
+                            <li>Pistachios</li>
+                            <li>Almonds</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bharatpur-tooltip" class="tooltip">
+                    <img src="https://img.freepik.com/premium-photo/exotic-besan-ki-kachori-indian-traditional-fried-food-kachori-image-photography_1020697-135010.jpg" alt="Bharatpur Ki Kachori">
+                    <h3>Bharatpur Ki Kachori</h3>
+                    <p>Spicy kachori stuffed with lentil mixture, a Bharatpur specialty. These flaky, deep-fried pastries are perfect with tangy tamarind chutney.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Urad dal</li>
+                            <li>Fennel seeds</li>
+                            <li>Asafoetida</li>
+                            <li>Coriander seeds</li>
+                            <li>Red chili powder</li>
+                            <li>Refined flour</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="chittorgarh-tooltip" class="tooltip">
+                    <img src="https://cdn.mygingergarlickitchen.com/images/675px/675px-1x1-maa-ki-dal.jpg" alt="Chittorgarh Ki Dal">
+                    <h3>Chittorgarh Ki Dal</h3>
+                    <p>Lentil preparation with garlic and ghee, Chittorgarh's special recipe. This protein-rich dish was a staple for Rajput warriors.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mixed lentils</li>
+                            <li>Garlic</li>
+                            <li>Ghee</li>
+                            <li>Cumin</li>
+                            <li>Asafoetida</li>
+                            <li>Red chili</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kota-tooltip" class="tooltip">
+                    <img src="https://imgmedia.lbb.in/media/2020/04/5ea01f0c5f57e56a77e2ec43_1587552012203.jpg" alt="Kota Ki Kachori">
+                    <h3>Kota Ki Kachori</h3>
+                    <p>Flaky pastry stuffed with spicy lentil mixture, Kota's famous snack. Larger and spicier than regular kachoris, these are a breakfast favorite.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Urad dal</li>
+                            <li>Fennel seeds</li>
+                            <li>Asafoetida</li>
+                            <li>Coriander</li>
+                            <li>Red chili powder</li>
+                            <li>Refined flour</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="banswara-tooltip" class="tooltip">
+                    <img src="https://storage.googleapis.com/tc46storage/2022/10/5777a07e-annakut-ki-sabzi.jpg" alt="Banswara Ki Sabzi">
+                    <h3>Banswara Ki Sabzi</h3>
+                    <p>Vegetable curry made with local greens and forest produce, Banswara's specialty. This dish showcases the tribal culinary traditions of southern Rajasthan.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Local greens</li>
+                            <li>Garlic</li>
+                            <li>Cumin seeds</li>
+                            <li>Red chili powder</li>
+                            <li>Turmeric</li>
+                            <li>Tamarind</li>
+                            <li>Mustard seeds</li>
+                            <li>Forest mushrooms</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bhilwara-tooltip" class="tooltip">
+                    <img src="https://im.whatshot.in/img/2019/Jan/2-2-cropped-1548413685.jpg" alt="Bhilwara Ki Sabzi">
+                    <h3>Bhilwara Ki Sabzi</h3>
+                    <p>Special vegetable preparation from Bhilwara made with local spices and ingredients. Known for its balanced flavors and nutritional value.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mixed vegetables</li>
+                            <li>Mustard oil</li>
+                            <li>Cumin seeds</li>
+                            <li>Coriander powder</li>
+                            <li>Turmeric</li>
+                            <li>Red chili powder</li>
+                            <li>Asafoetida</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="tonk-tooltip" class="tooltip">
+                    <img src="https://banarastrip.com/wp-content/uploads/2024/08/Famous-Kachori-in-Varanasi-1000x565.jpg" alt="Tonk Ki Kachori">
+                    <h3>Tonk Ki Kachori</h3>
+                    <p>Spicy kachori with a unique filling, a specialty of Tonk district. These are known for their crisp texture and flavorful filling.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Refined flour</li>
+                            <li>Moong dal</li>
+                            <li>Fennel seeds</li>
+                            <li>Asafoetida</li>
+                            <li>Red chili powder</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="pali-tooltip" class="tooltip">
+                    <img src="https://i.ytimg.com/vi/jfw4QrbkpdE/maxresdefault.jpg" alt="Pali Ki Sabzi">
+                    <h3>Pali Ki Sabzi</h3>
+                    <p>Special vegetable curry from Pali district, made with local spices and cooking techniques. Known for its rich flavor and aromatic spices.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mixed vegetables</li>
+                            <li>Mustard seeds</li>
+                            <li>Cumin seeds</li>
+                            <li>Coriander powder</li>
+                            <li>Turmeric</li>
+                            <li>Red chili powder</li>
+                            <li>Asafoetida</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Rajasthan Food Map | Celebrating Royal Rajasthani Cuisine</p>
+            <p>From desert delicacies to royal feasts - experience the flavors of the land of kings</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.rajasthan-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu's Culinary Map | 15 Districts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f5dc 0%, #f5deb3 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #FF9933, #000080, #138808);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFD700;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://wallpapercave.com/wp/wp9081844.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #000080;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #e9e8e7;
+        }
+        
+        .btn:hover {
+            background: #00005b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #000080;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #000080;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .tamilnadu-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #f9f9fa;
+        }
+        
+        .tamilnadu-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #f0eeec;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 2px solid #f4fbf4;
+            font-size: 1.1rem;
+            color: #000080;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .district:hover {
+            background: #fff;
+            color: #FF9933;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+            transform: translate(-50%, -50%) scale(1.1);
+            border-color: #f5f0eb;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #ededf1;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #000080;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #FF9933;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #d4edda;
+            color: #000080;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #000080, #FF9933);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #138808;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .tamilnadu-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .tamilnadu-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .tamilnadu-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .tamilnadu-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 1rem;
+                padding: 8px 18px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .tamilnadu-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .tamilnadu-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 14px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .tamilnadu-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .tamilnadu-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 12px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Tamil Nadu Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Tamil Nadu's Culinary Treasures</h1>
+            <p>Explore the rich flavors from the land of temples and traditions</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tamil Nadu's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="tamilnadu-map-container">
+                <img src="C:\Users\anaya patil\Downloads\tamil-nadu-state-map-administrative-division-india-vector-illustration_601298-19272.avif" class="tamilnadu-map-img">
+                
+                <!-- 15 Districts of Tamil Nadu -->
+                <div class="district" style="top:20%; left:70%;" data-district="chennai">Chennai</div>
+                <div class="district" style="top:25%; left:48%;" data-district="kanchipuram">Kanchipuram</div>
+                <div class="district" style="top:40%; left:30%;" data-district="vellore">Vellore</div>
+                <div class="district" style="top:50%; left:35%;" data-district="salem">Salem</div>
+                <div class="district" style="top:45%; left:35%;" data-district="coimbatore">Coimbatore</div>
+                <div class="district" style="top:67%; left:45%;" data-district="tiruppur">Tiruppur</div>
+                <div class="district" style="top:80%; left:40%;" data-district="madurai">Madurai</div>
+                <div class="district" style="top:74%; left:45%;" data-district="tiruchirappalli">Tiruchirappalli</div>
+                <div class="district" style="top:55%; left:46%;" data-district="thanjavur">Thanjavur</div>
+                <div class="district" style="top:48%; left:60%;" data-district="nagapattinam">Nagapattinam</div>
+                <div class="district" style="top:40%; left:64%;" data-district="tirunelveli">Tirunelveli</div>
+                <div class="district" style="top:30%; left:65%;" data-district="kanyakumari">Kanyakumari</div>
+                <div class="district" style="top:36%; left:43%;" data-district="ariyalur">Ariyalur</div>
+                <div class="district" style="top:60%; left:51%;" data-district="pudukkottai">Pudukkottai</div>
+                <div class="district" style="top:40%; left:51%;" data-district="karur">Karur</div>
+
+                <!-- District Tooltips -->
+                <div id="chennai-tooltip" class="tooltip">
+                    <img src="https://www.cubesnjuliennes.com/wp-content/uploads/2021/01/South-Indian-Sambar-Recipe.jpg" alt="Chennai Sambar">
+                    <h3>Chennai Sambar</h3>
+                    <p>Chennai's special version of the classic Tamil lentil stew, known for its perfect balance of tangy, spicy and sweet flavors. Made with a unique blend of vegetables and spices.</p>
+                    <div class="spices">
+                        <h4>Key Spices & Ingredients:</h4>
+                        <ul>
+                            <li>Toor dal</li>
+                            <li>Tamarind</li>
+                            <li>Sambar powder</li>
+                            <li>Mustard seeds</li>
+                            <li>Fenugreek seeds</li>
+                            <li>Curry leaves</li>
+                            <li>Asafoetida</li>
+                            <li>Drumstick</li>
+                            <li>Shallots</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kanchipuram-tooltip" class="tooltip">
+                    <img src="https://samirasrecipe.com/wp-content/uploads/2017/08/Kanchipuram-Idli-9.jpg" alt="Kanchipuram Idli">
+                    <h3>Kanchipuram Idli</h3>
+                    <p>Steamed rice cakes flavored with ginger, pepper, cumin and ghee, a specialty of the temple city. These aromatic idlis are traditionally cooked in banana leaves.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Idli rice</li>
+                            <li>Urad dal</li>
+                            <li>Ginger</li>
+                            <li>Pepper</li>
+                            <li>Cumin</li>
+                            <li>Ghee</li>
+                            <li>Curry leaves</li>
+                            <li>Cashews</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="vellore-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prodrich_article/r1t2rpw7bzg.webp?impolicy=slurrp-20210601&width=880&height=500" alt="Vellore Biryani">
+                    <h3>Vellore Biryani</h3>
+                    <p>Distinctive biryani style from Vellore with a perfect blend of spices and seeraga samba rice. Known for its mild flavor and use of local spices.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Seeraga samba rice</li>
+                            <li>Chicken/Mutton</li>
+                            <li>Ginger-garlic paste</li>
+                            <li>Green chilies</li>
+                            <li>Bay leaf</li>
+                            <li>Cloves</li>
+                            <li>Cinnamon</li>
+                            <li>Cardamom</li>
+                            <li>Mint</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="salem-tooltip" class="tooltip">
+                    <img src="https://s.yimg.com/ny/api/res/1.2/yxXtB5foLpZfJnYjSMKgaw--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MA--/https://media.zenfs.com/en/statesman-journal/bb26e87cafd733ed4d7d7c5c06b7e5e7" alt="Salem Special Chicken">
+                    <h3>Salem Special Chicken</h3>
+                    <p>Spicy and flavorful chicken curry from Salem district, known for its unique preparation method and use of freshly ground spices.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chicken</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                            <li>Red chilies</li>
+                            <li>Coriander seeds</li>
+                            <li>Fennel seeds</li>
+                            <li>Poppy seeds</li>
+                            <li>Coconut</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="coimbatore-tooltip" class="tooltip">
+                    <img src="https://www.tamilnadutourism.tn.gov.in/img/pages/large-desktop/kongunadu-cuisine-1655191225_406002ad6c4cc44b32cd.webp" alt="Coimbatore Kongunadu Cuisine">
+                    <h3>Kongunadu Cuisine</h3>
+                    <p>Traditional cuisine from Coimbatore region featuring millets, sesame oil and native spices. Known for its rustic flavors and health benefits.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Millets</li>
+                            <li>Sesame oil</li>
+                            <li>Pepper</li>
+                            <li>Cumin</li>
+                            <li>Turmeric</li>
+                            <li>Dry red chilies</li>
+                            <li>Tamarind</li>
+                            <li>Jaggery</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="tiruppur-tooltip" class="tooltip">
+                    <img src="https://vismaifood.com/storage/app/uploads/public/c60/766/cd3/thumb__1200_0_0_0_auto.jpg" alt="Tiruppur Mutton Curry">
+                    <h3>Tiruppur Mutton Curry</h3>
+                    <p>Rich and spicy mutton curry from Tiruppur, slow-cooked to perfection with a blend of freshly ground spices.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mutton</li>
+                            <li>Shallots</li>
+                            <li>Tomatoes</li>
+                            <li>Coconut</li>
+                            <li>Poppy seeds</li>
+                            <li>Fennel seeds</li>
+                            <li>Coriander seeds</li>
+                            <li>Red chilies</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="madurai-tooltip" class="tooltip">
+                    <img src="https://i0.wp.com/cookingfromheart.com/wp-content/uploads/2019/04/Jigarthanda-7.jpg?resize=946%2C710&ssl=1" alt="Madurai Jigarthanda">
+                    <h3>Madurai Jigarthanda</h3>
+                    <p>Cooling summer drink from Madurai made with milk, almond gum, sarsaparilla root syrup and ice cream. Literally means "cool heart" in Hindi.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Milk</li>
+                            <li>Almond gum</li>
+                            <li>Sarsaparilla root syrup</li>
+                            <li>Badam pisin</li>
+                            <li>Nannari syrup</li>
+                            <li>Ice cream</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="tiruchirappalli-tooltip" class="tooltip">
+                    <img src="https://blog.swiggy.com/wp-content/uploads/2024/03/Mutton-Chukka.jpg" alt="Trichy Mutton Chukka">
+                    <h3>Trichy Mutton Chukka</h3>
+                    <p>Dry and spicy mutton preparation from Tiruchirappalli, cooked with minimal gravy and lots of spices. A favorite among meat lovers.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mutton</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                            <li>Red chili powder</li>
+                            <li>Coriander powder</li>
+                            <li>Pepper</li>
+                            <li>Fennel seeds</li>
+                            <li>Curry leaves</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="thanjavur-tooltip" class="tooltip">
+                    <img src="https://kannanskitchen.com/wp-content/uploads/2023/04/DSC_5900.jpg" alt="Thanjavur Elaneer Payasam">
+                    <h3>Thanjavur Elaneer Payasam</h3>
+                    <p>Rich and creamy coconut milk payasam from Thanjavur, flavored with tender coconut and jaggery. A temple prasadam specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Coconut milk</li>
+                            <li>Tender coconut</li>
+                            <li>Jaggery</li>
+                            <li>Cardamom</li>
+                            <li>Cashews</li>
+                            <li>Raisins</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="nagapattinam-tooltip" class="tooltip">
+                    <img src="https://www.thespruceeats.com/thmb/gwacw_rs-ZCNJmNeEOfhMqdWmBA=/4000x2664/filters:fill(auto,1)/indian-crab-curry-1957735-hero-01-74d33f0b5657459b853a6e8bed66e90f.jpg" alt="Nagapattinam Chettinad Crab Curry">
+                    <h3>Nagapattinam Crab Curry</h3>
+                    <p>Spicy and tangy crab curry from the coastal district of Nagapattinam, made with freshly caught crabs and ground coconut paste.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Crabs</li>
+                            <li>Coconut</li>
+                            <li>Tamarind</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                            <li>Red chilies</li>
+                            <li>Coriander seeds</li>
+                            <li>Fennel seeds</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="tirunelveli-tooltip" class="tooltip">
+                    <img src="https://4.bp.blogspot.com/-tnr7s2USCdM/WAw-AA0Uw7I/AAAAAAAAMPs/B8NyOFTxk4op0cbIaOs6AdBXdeCSTH0gACLcB/s1600/Tirunelveli%2BHalwa_opt%2B%25281%2529.jpg" alt="Tirunelveli Halwa">
+                    <h3>Tirunelveli Halwa</h3>
+                    <p>Famous wheat halwa from Tirunelveli, known for its unique texture and rich taste. Made with pure ghee and cooked for hours.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Wheat</li>
+                            <li>Ghee</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Cashews</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kanyakumari-tooltip" class="tooltip">
+                    <img src="https://i.ndtvimg.com/i/2017-12/kanyakumari_620x330_41513151534.jpg" alt="Kanyakumari Fish Curry">
+                    <h3>Kanyakumari Fish Curry</h3>
+                    <p>Tangy and spicy fish curry from India's southern tip, made with freshly caught fish and coconut milk. Uses unique local spices.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Seer fish/King fish</li>
+                            <li>Coconut milk</li>
+                            <li>Kokum</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                            <li>Red chilies</li>
+                            <li>Fenugreek</li>
+                            <li>Curry leaves</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ariyalur-tooltip" class="tooltip">
+                    <img src="https://i0.wp.com/www.sharmiskitchen.com/wp-content/uploads/2023/02/kollu-rasam.jpg?resize=610%2C915&is-pending-load=1" alt="Ariyalur Kollu Rasam">
+                    <h3>Ariyalur Kollu Rasam</h3>
+                    <p>Healthy horse gram rasam from Ariyalur district, known for its medicinal properties and unique flavor. A staple in local households.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Horse gram</li>
+                            <li>Tamarind</li>
+                            <li>Tomato</li>
+                            <li>Garlic</li>
+                            <li>Cumin</li>
+                            <li>Pepper</li>
+                            <li>Red chili</li>
+                            <li>Curry leaves</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="pudukkottai-tooltip" class="tooltip">
+                    <img src="https://southindianfoods.in/recipe_picture_enlarge/kara_kuzhambu.jpg" alt="Pudukkottai Kara Kozhambu">
+                    <h3>Pudukkottai Kara Kozhambu</h3>
+                    <p>Spicy and tangy gravy dish from Pudukkottai, made with a special blend of spices and vegetables. Known for its bold flavors.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Tamarind</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                            <li>Sambar powder</li>
+                            <li>Fenugreek</li>
+                            <li>Mustard seeds</li>
+                            <li>Curry leaves</li>
+                            <li>Vegetables</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="karur-tooltip" class="tooltip">
+                    <img src="https://priyakitchenette.com/wp-content/uploads/2013/11/Pori-Urundai-1-768x1027.jpg" alt="Karur Pori Urundai">
+                    <h3>Karur Pori Urundai</h3>
+                    <p>Sweet puffed rice balls from Karur, made with jaggery syrup and flavored with cardamom. A popular snack during festivals.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Puffed rice</li>
+                            <li>Jaggery</li>
+                            <li>Cardamom</li>
+                            <li>Ghee</li>
+                            <li>Cashews</li>
+                            <li>Dry coconut</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Tamil Nadu Food Map | Celebrating Authentic Tamil Cuisine</p>
+            <p>From temple prasadams to coastal delicacies - experience the flavors of Tamil culture</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.tamilnadu-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

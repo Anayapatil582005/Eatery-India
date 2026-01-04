@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madhya Pradesh's Culinary Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff9f5 0%, #fff5f0 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #FF9933, #138808, #000080);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FFFFFF;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFFFFF;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://static.toiimg.com/photo/msid-80110775,width-96,height-65.cms') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #FF9933;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #000080;
+        }
+        
+        .btn:hover {
+            background: #E68A00;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #FF9933;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #FF9933;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .mp-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #e7e3e0;
+        }
+        
+        .mp-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #efeff1;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1.5px solid #eeecea;
+            font-size: 1rem;
+            color: #070710;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .district:hover {
+            background: rgba(181, 41, 41, 0.7);
+            color: #138808;
+            box-shadow: 0 4px 10px rgba(19, 136, 8, 0.3);
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #f2f2f8;
+            font-size: 1.05rem;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #120707;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #e4e1de;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #FF9933;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #138808;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #fff5e6;
+            color: #FF9933;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #FF9933, #138808, #000080);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #000080;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .mp-map-container {
+                max-width: 900px;
+                min-height: 700px;
+            }
+            
+            .mp-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .mp-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .mp-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .mp-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .mp-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .mp-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .mp-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                min-width: 60px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Madhya Pradesh Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Madhya Pradesh's Heartland Cuisine</h1>
+            <p>Explore the rich and diverse flavors from the heart of India</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Madhya Pradesh's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="mp-map-container">
+                <img src="/canteen/static/images/madhya.jpg" alt="Madhya Pradesh Map" class="mp-map-img">
+                
+                <!-- Famous Food Districts of Madhya Pradesh -->
+                <div class="district" style="top:30%; left:45%;" data-district="indore">Indore</div>
+                <div class="district" style="top:50%; left:60%;" data-district="bhopal">Bhopal</div>
+                <div class="district" style="top:68%; left:50%;" data-district="gwalior">Gwalior</div>
+                <div class="district" style="top:47%; left:70%;" data-district="jabalpur">Jabalpur</div>
+                <div class="district" style="top:60%; left:30%;" data-district="ujjain">Ujjain</div>
+                <div class="district" style="top:57%; left:60%;" data-district="chhindwara">Chhindwara</div>
+                <div class="district" style="top:68%; left:30%;" data-district="ratlam">Ratlam</div>
+                <div class="district" style="top:55%; left:40%;" data-district="khajuraho">Khajuraho</div>
+
+                <!-- District Tooltips -->
+                <div id="indore-tooltip" class="tooltip">
+                    <img src="https://static.vecteezy.com/system/resources/previews/015/933/244/non_2x/aloo-poha-with-jalebi-snack-combination-also-called-imarti-and-kande-pohe-free-photo.jpg" alt="Indore Poha">
+                    <h3>Poha-Jalebi & Sarafa Bazaar</h3>
+                    <p>Indore's famous flattened rice dish with sweet jalebis and the legendary street food market.</p>
+                    <div class="spices">
+                        <h4>Key Dishes:</h4>
+                        <ul>
+                            <li>Poha-Jalebi</li>
+                            <li>Dal Bafla</li>
+                            <li>Sabudana Khichdi</li>
+                            <li>Bhutte ka Kees</li>
+                            <li>Garadu</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bhopal-tooltip" class="tooltip">
+                    <img src="https://i.ytimg.com/vi/arcJtN-ZxA0/maxresdefault.jpg" alt="Bhopal Biryani">
+                    <h3>Bhopali Gosht Korma & Biryani</h3>
+                    <p>Bhopal's famous slow-cooked mutton curry and fragrant biryani with Nawabi flavors.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mutton</li>
+                            <li>Basmati rice</li>
+                            <li>Saffron</li>
+                            <li>Kewra water</li>
+                            <li>Whole spices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="gwalior-tooltip" class="tooltip">
+                    <img src="https://curlytales.com/wp-content/uploads/2023/06/mawa-bati-sweet-dish.jpg" alt="Gwalior Kebabs">
+                    <h3>Kebabs & Mawa-Bati</h3>
+                    <p>Gwalior's famous grilled meat delicacies and rich milk-based sweet.</p>
+                    <div class="spices">
+                        <h4>Key Items:</h4>
+                        <ul>
+                            <li>Kakori Kebabs</li>
+                            <li>Shami Kebabs</li>
+                            <li>Mawa-Bati</li>
+                            <li>Gajak</li>
+                            <li>Khopra Pak</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="jabalpur-tooltip" class="tooltip">
+                    <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2017/01/bhutte-ka-kees-recipe-1-280x280.jpg" alt="Jabalpur Chaat">
+                    <h3>Street Chaat & Bhutte ka Kees</h3>
+                    <p>Jabalpur's famous tangy street snacks and corn-based savory dish.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Corn</li>
+                            <li>Chickpeas</li>
+                            <li>Yogurt</li>
+                            <li>Tamarind chutney</li>
+                            <li>Spices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ujjain-tooltip" class="tooltip">
+                    <img src="https://www.ruchiskitchen.com/wp-content/uploads/2018/03/Sabudana-Khichdi-Recipe-683x1024.jpg.webp" alt="Ujjain Kachori">
+                    <h3>Kachori & Sabudana Khichdi</h3>
+                    <p>Ujjain's famous fried bread stuffed with spicy lentils and tapioca pearl dish.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Urad dal</li>
+                            <li>Tapioca pearls</li>
+                            <li>Potatoes</li>
+                            <li>Peanuts</li>
+                            <li>Cumin</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="chhindwara-tooltip" class="tooltip">
+                    <img src="https://weexplore.net/wp-content/uploads/2023/12/sattu.jpg" alt="Chhindwara Tribal Food">
+                    <h3>Tribal Cuisine & Sattu</h3>
+                    <p>Chhindwara's famous Gond tribal dishes and roasted gram flour preparations.</p>
+                    <div class="spices">
+                        <h4>Key Dishes:</h4>
+                        <ul>
+                            <li>Chana Sattu</li>
+                            <li>Kusli</li>
+                            <li>Bafla</li>
+                            <li>Chakki ki Shaak</li>
+                            <li>Pittha</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ratlam-tooltip" class="tooltip">
+                    <img src="https://matratva.com/cdn/shop/files/ratlaminamkeen2.heic?v=1711018482&width=1946" alt="Ratlam Sev">
+                    <h3>Ratlami Sev & Namkeen</h3>
+                    <p>Ratlam's famous spicy gram flour snacks and savory mixtures.</p>
+                    <div class="spices">
+                        <h4>Key Items:</h4>
+                        <ul>
+                            <li>Ratlami Sev</li>
+                            <li>Aloo Bhujia</li>
+                            <li>Masala Chana</li>
+                            <li>Moong Dal</li>
+                            <li>Fried Peanuts</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="khajuraho-tooltip" class="tooltip">
+                    <img src="https://southindianfoods.in/recipe_picture_enlarge/sweet-lassi.jpg" alt="Khajuraho Lassi">
+                    <h3>Lassi & Bundeli Cuisine</h3>
+                    <p>Khajuraho's famous sweet yogurt drink and traditional Bundelkhandi dishes.</p>
+                    <div class="spices">
+                        <h4>Key Items:</h4>
+                        <ul>
+                            <li>Sweet Lassi</li>
+                            <li>Kadhi</li>
+                            <li>Bundi</li>
+                            <li>Dal Baati</li>
+                            <li>Kachaudi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Madhya Pradesh Food Map | Celebrating Heartland Cuisine</p>
+            <p>From spicy Poha-Jalebi to rich Bhopali Biryani - experience MP's unique flavors</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.mp-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust position if tooltip goes outside map container
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                // Check for overlapping tooltips
+                if (activeTooltip) {
+                    const activeRect = activeTooltip.getBoundingClientRect();
+                    const activeTop = activeRect.top - mapRect.top;
+                    const activeLeft = activeRect.left - mapRect.left;
+                    
+                    // If new tooltip would overlap with active one, adjust position
+                    if (!(left > activeLeft + activeRect.width || 
+                          left + tooltipRect.width < activeLeft ||
+                          top > activeTop + activeRect.height ||
+                          top + tooltipRect.height < activeTop)) {
+                        // Move the new tooltip to the opposite side
+                        if (top < mapRect.height / 2) {
+                            top = districtRect.bottom - mapRect.top + 10;
+                        } else {
+                            top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                        }
+                    }
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

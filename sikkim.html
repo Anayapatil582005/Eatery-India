@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sikkim's Culinary Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f9ff 0%, #f0fff5 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #FFFFFF, #138808);
+            color: #333;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #138808;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #138808;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #138808;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://peakvisor.com/photo/sikkim.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #138808;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #138808;
+        }
+        
+        .btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #FFFFFF;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #138808;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .sikkim-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 800px;
+            min-height: 600px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #f5f6f5;
+        }
+        
+        .sikkim-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 500px;
+            object-fit: contain;
+            border: 2px solid #e8ebe8;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1.5px solid #e4e7e3;
+            font-size: 1rem;
+            color: #138808;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .district:hover {
+            background: rgba(255, 255, 255, 0.9);
+            color: #138808;
+            box-shadow: 0 4px 10px rgba(19, 136, 8, 0.3);
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #f3f9f3;
+            font-size: 1.05rem;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #138808;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #138808;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #138808;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #f0fff5;
+            color: #138808;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border: 1px solid #138808;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #FFFFFF, #138808);
+            color: #333;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #138808;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .sikkim-map-container {
+                max-width: 700px;
+                min-height: 500px;
+            }
+            
+            .sikkim-map-img {
+                min-height: 400px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .sikkim-map-container {
+                max-width: 600px;
+                min-height: 450px;
+            }
+            
+            .sikkim-map-img {
+                min-height: 350px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .sikkim-map-container {
+                padding: 1.5rem;
+                min-height: 400px;
+            }
+            
+            .sikkim-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .sikkim-map-container {
+                min-height: 350px;
+                padding: 1rem;
+            }
+            
+            .sikkim-map-img {
+                min-height: 250px;
+            }
+            
+            .district {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                min-width: 60px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Sikkim Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Sikkim's Himalayan Cuisine</h1>
+            <p>Explore the organic flavors from the land of mountains and monasteries</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sikkim's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="sikkim-map-container">
+                <img src="C:\Users\anaya patil\Downloads\sikkim-outline-map-768x945.jpg" alt="Sikkim Map" class="sikkim-map-img">
+                
+                <!-- Famous Food Districts of Sikkim -->
+                <div class="district" style="top:30%; left:50%;" data-district="gangtok">Gangtok</div>
+                <div class="district" style="top:60%; left:30%;" data-district="namchi">Namchi</div>
+                <div class="district" style="top:70%; left:60%;" data-district="mangan">Mangan</div>
+                <div class="district" style="top:40%; left:70%;" data-district="gyalshing">Gyalshing</div>
+                <div class="district" style="top:80%; left:50%;" data-district="pakhyong">Pakhyong</div>
+
+                <!-- District Tooltips -->
+                <div id="gangtok-tooltip" class="tooltip">
+                    <img src="https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2024/04/befunky-collage-2024-04-02t164521-1712056528.jpg" alt="Gangtok Momos">
+                    <h3>Momos & Thukpa</h3>
+                    <p>Gangtok's famous steamed dumplings and hearty noodle soup, influenced by Tibetan cuisine.</p>
+                    <div class="spices">
+                        <h4>Key Dishes:</h4>
+                        <ul>
+                            <li>Steamed Momos</li>
+                            <li>Fried Momos</li>
+                            <li>Thukpa</li>
+                            <li>Thenthuk</li>
+                            <li>Churpi Soup</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="namchi-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prodarticles/ofoytgew4od.webp" alt="Namchi Phagshapa">
+                    <h3>Phagshapa & Gundruk</h3>
+                    <p>Namchi's famous pork dish with radish and fermented leafy greens, a traditional Nepali preparation.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Pork</li>
+                            <li>Radish</li>
+                            <li>Fermented greens</li>
+                            <li>Chilies</li>
+                            <li>Local spices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="mangan-tooltip" class="tooltip">
+                    <img src="https://therecipeart.com/wp-content/uploads/2022/11/chhurpi-1024x500.jpg" alt="Mangan Chhurpi">
+                    <h3>Chhurpi & Kinema</h3>
+                    <p>Mangan's famous hard cheese made from yak milk and fermented soybean delicacy.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Yak milk</li>
+                            <li>Soybeans</li>
+                            <li>Local herbs</li>
+                            <li>Fermentation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="gyalshing-tooltip" class="tooltip">
+                    <img src="https://i.pinimg.com/736x/76/74/d6/7674d6982c4c33f35fdfc78b5e49faf1.jpg" alt="Gyalshing Sael Roti">
+                    <h3>Sael Roti & Dalle Chutney</h3>
+                    <p>Gyalshing's famous ring-shaped rice bread and fiery red chilli chutney.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice flour</li>
+                            <li>Dalle chillies</li>
+                            <li>Mustard oil</li>
+                            <li>Garlic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="pakhyong-tooltip" class="tooltip">
+                    <img src="https://i.pinimg.com/736x/d4/e7/de/d4e7de3ca7b317d39e715c0755e26fd7.jpg" alt="Pakhyong Chang">
+                    <h3>Chang & Tongba</h3>
+                    <p>Pakhyong's famous millet beer and fermented millet alcoholic beverage served in bamboo containers.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Finger millet</li>
+                            <li>Yeast</li>
+                            <li>Fermentation</li>
+                            <li>Hot water</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Sikkim Food Map | Celebrating Himalayan & Tribal Cuisine</p>
+            <p>From steaming Momos to fiery Dalle Chutney - experience Sikkim's unique flavors</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.sikkim-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust position if tooltip goes outside map container
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                // Check for overlapping tooltips
+                if (activeTooltip) {
+                    const activeRect = activeTooltip.getBoundingClientRect();
+                    const activeTop = activeRect.top - mapRect.top;
+                    const activeLeft = activeRect.left - mapRect.left;
+                    
+                    // If new tooltip would overlap with active one, adjust position
+                    if (!(left > activeLeft + activeRect.width || 
+                          left + tooltipRect.width < activeLeft ||
+                          top > activeTop + activeRect.height ||
+                          top + tooltipRect.height < activeTop)) {
+                        // Move the new tooltip to the opposite side
+                        if (top < mapRect.height / 2) {
+                            top = districtRect.bottom - mapRect.top + 10;
+                        } else {
+                            top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                        }
+                    }
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

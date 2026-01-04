@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gujarat's Culinary Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff9f5 0%, #fff5f0 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #FF9933, #138808);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FFFFFF;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFFFFF;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://www.gujaratpackage.com/wp-content/uploads/2022/03/gujarat-tour-packages.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #FF9933;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #138808;
+        }
+        
+        .btn:hover {
+            background: #E58A2E;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #FF9933;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #FF9933;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .gj-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #edebe8;
+        }
+        
+        .gj-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #e9f3e9;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1.5px solid #e7e4e1;
+            font-size: 1rem;
+            color: #FF9933;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .district:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: #138808;
+            box-shadow: 0 4px 10px rgba(19, 136, 8, 0.3);
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #f0f4ef;
+            font-size: 1.05rem;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #e4e2df;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #FF9933;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #138808;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #fff5e6;
+            color: #FF9933;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #FF9933, #138808);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #138808;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .gj-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .gj-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .gj-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .gj-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .gj-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .gj-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .gj-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .gj-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                min-width: 60px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Gujarat Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Gujarat's Culinary Diversity</h1>
+            <p>Explore the vibrant flavors from the land of Dhokla and Thepla</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Gujarat's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="gj-map-container">
+                <img src="C:\Users\anaya patil\Downloads\gujarat-state-map-administrative-division-of-india-illustration-vector.jpg" alt="Gujarat Map" class="gj-map-img">
+                
+                <!-- Famous Food Districts of Gujarat -->
+                <div class="district" style="top:65%; left:43%;" data-district="ahmedabad">Ahmedabad</div>
+                <div class="district" style="top:60%; left:50%;" data-district="surat">Surat</div>
+                <div class="district" style="top:37%; left:30%;" data-district="rajkot">Rajkot</div>
+                <div class="district" style="top:30%; left:50%;" data-district="kutch">Kutch</div>
+                <div class="district" style="top:50%; left:60%;" data-district="vadodara">Vadodara</div>
+                <div class="district" style="top:26%; left:40%;" data-district="jamnagar">Jamnagar</div>
+                <div class="district" style="top:30%; left:64%;" data-district="bhavnagar">Bhavnagar</div>
+                <div class="district" style="top:60%; left:35%;" data-district="mehsana">Mehsana</div>
+                <div class="district" style="top:40%; left:60%;" data-district="bharuch">Bharuch</div>
+                <div class="district" style="top:50%; left:40%;" data-district="gandhinagar">Gandhinagar</div>
+                <div class="district" style="top:30%; left:26%;" data-district="surendranagar">Surendranagar</div>
+                <div class="district" style="top:70%; left:75%;" data-district="valsad">Valsad</div>
+
+                <!-- District Tooltips -->
+                <div id="ahmedabad-tooltip" class="tooltip">
+                    <img src="https://2.bp.blogspot.com/-ZsYKOUBssOw/Uf-EnQ9aG4I/AAAAAAAAAjc/V3kkkAHBq_w/s1600/khaman.jpg" alt="Ahmedabad Dhokla">
+                    <h3>Dhokla & Khaman</h3>
+                    <p>Ahmedabad's famous fermented savory cakes made from rice and chickpea flour, served with sweet and spicy chutneys.</p>
+                    <div class="spices">
+                        <h4>Key Dishes:</h4>
+                        <ul>
+                            <li>Khaman Dhokla</li>
+                            <li>Handvo</li>
+                            <li>Fafda</li>
+                            <li>Jalebi</li>
+                            <li>Gujarati Thali</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="surat-tooltip" class="tooltip">
+                    <img src="https://i.pinimg.com/736x/a8/e6/3a/a8e63a605b1b7fcd9039604a3d1a5d21.jpg" alt="Surat Locho">
+                    <h3>Locho & Undhiyu</h3>
+                    <p>Surat's famous street food Locho and winter special mixed vegetable dish Undhiyu with puri.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chickpea flour</li>
+                            <li>Mixed vegetables</li>
+                            <li>Muthiya</li>
+                            <li>Green garlic</li>
+                            <li>Surti papdi</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="rajkot-tooltip" class="tooltip">
+                    <img src="https://pipingpotcurry.com/wp-content/uploads/2023/03/Gujarati-methi-thepla.jpg" alt="Rajkot Thepla">
+                    <h3>Thepla & Khichu</h3>
+                    <p>Rajkot's famous flatbreads made with fenugreek leaves and rice flour snack Khichu.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Wheat flour</li>
+                            <li>Fenugreek</li>
+                            <li>Rice flour</li>
+                            <li>Peanut oil</li>
+                            <li>Spices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kutch-tooltip" class="tooltip">
+                    <img src="https://i1.wp.com/www.cookingfromheart.com/wp-content/uploads/2017/06/Kutchi-Dabeli-7.jpg?resize=600%2C900" alt="Kutch Dabeli">
+                    <h3>Dabeli & Kutchi Dabeli</h3>
+                    <p>Kutch's famous spicy potato burger with pomegranate and peanuts, a street food sensation.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Potatoes</li>
+                            <li>Dabeli masala</li>
+                            <li>Pomegranate</li>
+                            <li>Peanuts</li>
+                            <li>Bun</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="vadodara-tooltip" class="tooltip">
+                    <img src="https://thecurrymommy.com/wp-content/uploads/2021/10/sev-usal-with-store-bought-sev-packet-and-canned-soup-768x768.jpg" alt="Vadodara Sev Usal">
+                    <h3>Sev Usal & Kansar</h3>
+                    <p>Vadodara's spicy pea curry topped with crunchy sev and sweet wheat dessert Kansar.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>White peas</li>
+                            <li>Sev</li>
+                            <li>Wheat flour</li>
+                            <li>Jaggery</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="jamnagar-tooltip" class="tooltip">
+                    <img src="https://cookwithbisht.com/wp-content/uploads/2024/07/Ghughra-Recipe-1.jpg" alt="Jamnagar Ghughra">
+                    <h3>Jamnagar Ghughra</h3>
+                    <p>Jamnagar's sweet and savory stuffed pastries and milk-based sweet Mawa Mishri.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Wheat flour</li>
+                            <li>Sweet fillings</li>
+                            <li>Spicy fillings</li>
+                            <li>Mawa</li>
+                            <li>Rock sugar</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bhavnagar-tooltip" class="tooltip">
+                    <img src="https://dukaan.b-cdn.net/700x700/webp/4133681/5ff31cd8-53c8-42d3-a147-580ad84dad7d/samosa-farsi-puri-cb132978-9bb4-49dc-b034-e49c85688405.JPG" alt="Bhavnagar Ganthiya">
+                    <h3>Ganthiya & Farsi Puri</h3>
+                    <p>Bhavnagar's famous fried snacks - spicy gram flour sticks and crispy puris.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chickpea flour</li>
+                            <li>Wheat flour</li>
+                            <li>Spices</li>
+                            <li>Oil</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="mehsana-tooltip" class="tooltip">
+                    <img src="https://www.nehascookbook.com/wp-content/uploads/2023/06/Sev-kadhi-with-padwala-rotla-WS-1024x576.jpg" alt="Mehsana Kadhi">
+                    <h3>Mehsana Kadhi & Bajra Rotla</h3>
+                    <p>Mehsana's famous yogurt-based curry and pearl millet flatbreads.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Yogurt</li>
+                            <li>Gram flour</li>
+                            <li>Pearl millet</li>
+                            <li>Ghee</li>
+                            <li>Spices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bharuch-tooltip" class="tooltip">
+                    <img src="https://maayeka.com/wp-content/uploads/2014/05/arbi-paatra-maayeka.jpg" alt="Bharuch Paatra">
+                    <h3>Paatra & Surti Kolmi</h3>
+                    <p>Bharuch's famous colocasia leaf rolls and Surti style prawn curry.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Colocasia leaves</li>
+                            <li>Chickpea flour</li>
+                            <li>Prawns</li>
+                            <li>Coconut</li>
+                            <li>Kokum</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="gandhinagar-tooltip" class="tooltip">
+                    <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2018/09/chikki.jpg" alt="Gandhinagar Chikki">
+                    <h3>Chikki & Magas</h3>
+                    <p>Gandhinagar's famous peanut and jaggery brittle and flaky Magas sweet.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Peanuts</li>
+                            <li>Jaggery</li>
+                            <li>Gram flour</li>
+                            <li>Ghee</li>
+                            <li>Sugar</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="surendranagar-tooltip" class="tooltip">
+                    <img src="https://img-global.cpcdn.com/recipes/2ab1d4e9471c2afd/680x482cq70/methi-ringan-nu-shaak-bajra-no-rotlo-recipe-main-photo.jpg" alt="Surendranagar Muthiya">
+                    <h3>Muthiya & Bajri No Rotlo</h3>
+                    <p>Surendranagar's famous steamed dumplings and pearl millet flatbreads.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Bajra flour</li>
+                            <li>Fenugreek</li>
+                            <li>Chickpea flour</li>
+                            <li>Spices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="valsad-tooltip" class="tooltip">
+                    <img src="https://shwetainthekitchen.com/wp-content/uploads/2020/08/Ukadiche-Modak.jpg" alt="Valsad Ukad">
+                    <h3>Ukad & Modak</h3>
+                    <p>Valsad's famous steamed rice flour dumplings and sweet coconut modaks.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice flour</li>
+                            <li>Coconut</li>
+                            <li>Jaggery</li>
+                            <li>Spices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Gujarat Food Map | Celebrating Authentic Gujarati Cuisine</p>
+            <p>From sweet Dhoklas to spicy Undhiyu - experience Gujarat's culinary diversity</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.gj-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust position if tooltip goes outside map container
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                // Check for overlapping tooltips
+                if (activeTooltip) {
+                    const activeRect = activeTooltip.getBoundingClientRect();
+                    const activeTop = activeRect.top - mapRect.top;
+                    const activeLeft = activeRect.left - mapRect.left;
+                    
+                    // If new tooltip would overlap with active one, adjust position
+                    if (!(left > activeLeft + activeRect.width || 
+                          left + tooltipRect.width < activeLeft ||
+                          top > activeTop + activeRect.height ||
+                          top + tooltipRect.height < activeTop)) {
+                        // Move the new tooltip to the opposite side
+                        if (top < mapRect.height / 2) {
+                            top = districtRect.bottom - mapRect.top + 10;
+                        } else {
+                            top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                        }
+                    }
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

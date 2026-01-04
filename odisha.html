@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odisha's Culinary Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff9f9 0%, #fff5f5 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #FF0000, #FFA500);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFD700;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://assets.traveltriangle.com/blog/wp-content/uploads/2016/11/Suntemple-Konark.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #FF0000;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #FFA500;
+        }
+        
+        .btn:hover {
+            background: #D90000;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #FF0000;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #FF0000;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .odisha-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #f6eeee;
+        }
+        
+        .odisha-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #eceae6;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1.5px solid #f4efef;
+            font-size: 1rem;
+            color: #FF0000;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .district:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: #FFA500;
+            box-shadow: 0 4px 10px rgba(255, 165, 0, 0.3);
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #eae9e7;
+            font-size: 1.05rem;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #FF0000;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #FF0000;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #FFA500;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #ffebeb;
+            color: #FF0000;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #FF0000, #FFA500);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #FFA500;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .odisha-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .odisha-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .odisha-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .odisha-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .odisha-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .odisha-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .odisha-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .odisha-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                min-width: 60px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Odisha Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Odisha's Temple Flavors</h1>
+            <p>Explore the sacred and coastal cuisine from the land of Lord Jagannath</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Odisha's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="odisha-map-container">
+                <img src="C:\Users\anaya patil\Downloads\odisha-state-map-administrative-division-of-india-illustration-vector.jpg" alt="Odisha Map" class="odisha-map-img">
+                
+                <!-- 15 Famous Food Districts of Odisha -->
+                <div class="district" style="top:32%; left:75%;" data-district="puri">Puri</div>
+                <div class="district" style="top:27%; left:70%;" data-district="cuttack">Cuttack</div>
+                <div class="district" style="top:35%; left:64%;" data-district="bhubaneswar">Bhubaneswar</div>
+                <div class="district" style="top:45%; left:50%;" data-district="gopalpur">Gopalpur</div>
+                <div class="district" style="top:55%; left:50%;" data-district="berhampur">Berhampur</div>
+                <div class="district" style="top:60%; left:40%;" data-district="sambalpur">Sambalpur</div>
+                <div class="district" style="top:70%; left:27%;" data-district="balasore">Balasore</div>
+                <div class="district" style="top:65%; left:30%;" data-district="kendrapara">Kendrapara</div>
+                <div class="district" style="top:56%; left:34%;" data-district="jagatsinghpur">Jagatsinghpur</div>
+                <div class="district" style="top:45%; left:38%;" data-district="khordha">Khordha</div>
+                <div class="district" style="top:35%; left:46%;" data-district="mayurbhanj">Mayurbhanj</div>
+                <div class="district" style="top:23%; left:48%;" data-district="bhadrak">Bhadrak</div>
+                <div class="district" style="top:50%; left:38%;" data-district="kalahandi">Kalahandi</div>
+                <div class="district" style="top:30%; left:55%;" data-district="koraput">Koraput</div>
+                <div class="district" style="top:40%; left:65%;" data-district="rayagada">Rayagada</div>
+
+                <!-- District Tooltips -->
+                <div id="puri-tooltip" class="tooltip">
+                    <img src="https://im.hunt.in/cg/puri/City-Guide/Mahaprasad.jpg" alt="Puri Mahaprasad">
+                    <h3>Jagannath Temple Mahaprasad</h3>
+                    <p>The sacred food offering from Lord Jagannath's temple, consisting of 56 dishes (Chhapan Bhog).</p>
+                    <div class="spices">
+                        <h4>Key Dishes:</h4>
+                        <ul>
+                            <li>Dalma</li>
+                            <li>Khichdi</li>
+                            <li>Pakhala</li>
+                            <li>Rasabali</li>
+                            <li>Chhena Poda</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="cuttack-tooltip" class="tooltip">
+                    <img src="https://2.bp.blogspot.com/-p5eSeaJXo5Y/Ue8cu6A4y0I/AAAAAAAAKDw/CBFe7qN_J-Y/s1600/DSC_0712.JPG" alt="Cuttack Dahi Vada">
+                    <h3>Dahi Vada Aloo Dum</h3>
+                    <p>Soft lentil dumplings in yogurt served with spicy potato curry, a Cuttack street food specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Urad dal</li>
+                            <li>Yogurt</li>
+                            <li>Potatoes</li>
+                            <li>Cumin</li>
+                            <li>Mustard seeds</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bhubaneswar-tooltip" class="tooltip">
+                    <img src="https://i.pinimg.com/736x/ee/43/1b/ee431b42b48e20746cb2e68f7d3d05d5.jpg" alt="Bhubaneswar Chhena Poda">
+                    <h3>Chhena Poda</h3>
+                    <p>Caramelized cheese dessert that's Odisha's signature sweet, meaning "burnt cheese".</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chhena (cottage cheese)</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Cashews</li>
+                            <li>Raisins</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="gopalpur-tooltip" class="tooltip">
+                    <img src="https://3.bp.blogspot.com/-HsWA2xpW9-M/UdOW_zujC1I/AAAAAAAAHpU/HJ5Tb19UpqU/s1440/IMG_3770.tiff" alt="Gopalpur Chingudi Chadchadi">
+                    <h3>Chingudi Chadchadi</h3>
+                    <p>Spicy prawn curry with coconut and mustard paste, a coastal specialty of Gopalpur.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Prawns</li>
+                            <li>Coconut</li>
+                            <li>Mustard paste</li>
+                            <li>Garlic</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="berhampur-tooltip" class="tooltip">
+                    <img src="https://www.bing.com/images/search?view=detailV2&ccid=ghLonLHX&id=7995B2947A0D290AAF0409615F91B98DA8009736&thid=OIP.ghLonLHXtfysCPXs5XfNrAHaEK&mediaurl=https%3A%2F%2Fi.ytimg.com%2Fvi%2FzxzM0qQgPdI%2Fmaxresdefault.jpg&exph=720&expw=1280&q=Berhampuri+Gupchup&FORM=IRPRST&ck=67DF67AAED642BF58C0CBF79B2DB6DFA&selectedIndex=1&itb=0&cw=686&ch=659&mode=overlay" alt="Berhampur Gupchup">
+                    <h3>Berhampuri Gupchup</h3>
+                    <p>Odisha's version of pani puri with tangy tamarind water and spicy potato filling.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Puris</li>
+                            <li>Potatoes</li>
+                            <li>Tamarind</li>
+                            <li>Mint</li>
+                            <li>Chili powder</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="sambalpur-tooltip" class="tooltip">
+                    <img src="https://www.fabhotels.com/blog/wp-content/uploads/2022/07/Khicede-2.jpg" alt="Sambalpur Khicede">
+                    <h3>Khicede</h3>
+                    <p>Sacred rice and lentil porridge offered to Goddess Samaleswari, the presiding deity of Sambalpur.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice</li>
+                            <li>Moong dal</li>
+                            <li>Ghee</li>
+                            <li>Turmeric</li>
+                            <li>Bay leaves</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="balasore-tooltip" class="tooltip">
+                    <img src="https://www.fabhotels.com/blog/wp-content/uploads/2022/07/Chhena-Jhili-1-min.jpg" alt="Balasore Chhena Jhili">
+                    <h3>Chhena Jhili</h3>
+                    <p>Deep-fried cheese patties soaked in sugar syrup, a melt-in-mouth sweet from Balasore.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chhena</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Maida</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kendrapara-tooltip" class="tooltip">
+                    <img src="https://ebhubaneswar.com/wp-content/uploads/2022/06/pampa-12.jpg" alt="Kendrapara Pakhala">
+                    <h3>Pakhala</h3>
+                    <p>Fermented rice dish served with fried fish and curries, the ultimate summer comfort food.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice</li>
+                            <li>Water</li>
+                            <li>Curd</li>
+                            <li>Fried fish</li>
+                            <li>Badi chura</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="jagatsinghpur-tooltip" class="tooltip">
+                    <img src="https://www.foodforfitness.co.uk/wp-content/uploads/2023/06/chicken-dopiaza-1-scaled-e1688024171736-768x512.jpeg" alt="Jagatsinghpur Chingudi Dopiaza">
+                    <h3>Chingudi Dopiaza</h3>
+                    <p>Prawn curry with double onions and mustard flavor, a specialty of Jagatsinghpur.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Prawns</li>
+                            <li>Onions</li>
+                            <li>Mustard paste</li>
+                            <li>Garlic</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="khordha-tooltip" class="tooltip">
+                    <img src="https://www.firsttimercook.com/wp-content/uploads/2016/09/Dalma.jpg" alt="Khordha Dalma">
+                    <h3>Dalma</h3>
+                    <p>Lentil and vegetable stew tempered with panch phutana (five spices), Odisha's comfort food.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Toor dal</li>
+                            <li>Vegetables</li>
+                            <li>Panch phutana</li>
+                            <li>Turmeric</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="mayurbhanj-tooltip" class="tooltip">
+                    <img src="https://odishabytes.com/wp-content/uploads/2020/05/IMG_20200525_174535-1024x1008.jpg" alt="Mayurbhanj Mudhi Mansa">
+                    <h3>Mudhi Mansa</h3>
+                    <p>Puffed rice with spicy mutton curry, the iconic street food of Mayurbhanj.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Puffed rice</li>
+                            <li>Mutton</li>
+                            <li>Onions</li>
+                            <li>Garlic</li>
+                            <li>Red chilies</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bhadrak-tooltip" class="tooltip">
+                    <img src="https://3.bp.blogspot.com/-yOi4XX68cys/Wizx8KCyW_I/AAAAAAAAV8k/unlT4vj6RswZaQc2sRmgHZubQhADeUKQACLcBGAs/s1600/01%2B-%2BCopy.jpg" alt="Bhadrak Rasabali">
+                    <h3>Rasabali</h3>
+                    <p>Deep-fried chhena patties soaked in thickened milk, a traditional sweet from Bhadrak.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chhena</li>
+                            <li>Milk</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kalahandi-tooltip" class="tooltip">
+                    <img src="https://infusedliving.net/wp-content/uploads/2023/05/Kadhi-pakora-1-scaled.webp" alt="Kalahandi Kardi Pakora">
+                    <h3>Kardi Pakora</h3>
+                    <p>Fritters made from red ant chutney, a unique tribal delicacy from Kalahandi.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Red ants</li>
+                            <li>Besan</li>
+                            <li>Onions</li>
+                            <li>Green chilies</li>
+                            <li>Oil</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="koraput-tooltip" class="tooltip">
+                    <img src="https://www.india.com/wp-content/uploads/2025/01/Savor-Authentic-Tribal-Cuisine.jpg" alt="Koraput Tribal Cuisine">
+                    <h3>Tribal Cuisine</h3>
+                    <p>Authentic tribal dishes featuring millets, bamboo shoots and local forest produce.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Millets</li>
+                            <li>Bamboo shoots</li>
+                            <li>Local greens</li>
+                            <li>Wild mushrooms</li>
+                            <li>Red ant chutney</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="rayagada-tooltip" class="tooltip">
+                    <img src="https://img-global.cpcdn.com/recipes/023f18f7111555c9/1200x630cq70/photo.jpg" alt="Rayagada Mandia Jau">
+                    <h3>Mandia Jau</h3>
+                    <p>Finger millet porridge served with leafy greens, staple food of Rayagada's tribes.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Ragi flour</li>
+                            <li>Water</li>
+                            <li>Local greens</li>
+                            <li>Salt</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Odisha Food Map | Celebrating Authentic Odia Cuisine</p>
+            <p>From temple prasad to tribal specialties - experience Odisha's culinary diversity</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.odisha-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust position if tooltip goes outside map container
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                // Check for overlapping tooltips
+                if (activeTooltip) {
+                    const activeRect = activeTooltip.getBoundingClientRect();
+                    const activeTop = activeRect.top - mapRect.top;
+                    const activeLeft = activeRect.left - mapRect.left;
+                    
+                    // If new tooltip would overlap with active one, adjust position
+                    if (!(left > activeLeft + activeRect.width || 
+                          left + tooltipRect.width < activeLeft ||
+                          top > activeTop + activeRect.height ||
+                          top + tooltipRect.height < activeTop)) {
+                        // Move the new tooltip to the opposite side
+                        if (top < mapRect.height / 2) {
+                            top = districtRect.bottom - mapRect.top + 10;
+                        } else {
+                            top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                        }
+                    }
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

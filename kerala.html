@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala's Culinary Map | 14 Districts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f0fff0 0%, #e6f9e6 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #006747, #FFB81C);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFD700;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://static.toiimg.com/photo/msid-84502827,width-96,height-65.cms') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #006747;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #FFB81C;
+        }
+        
+        .btn:hover {
+            background: #005538;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #006747;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #006747;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .kerala-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #e4f1ed;
+        }
+        
+        .kerala-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #e7e4de;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+    
+         .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3); /* 30% opacity white background */
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 2px solid #e4efec;
+            font-size: 1.1rem;
+            color: #006747;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            /* Optional: adds slight blur to background */
+        }
+
+        .district:hover {
+            background: rgba(251, 250, 250, 0.6); /* More visible on hover */
+            color: #FFB81C;
+            box-shadow: 0 5px 15px rgba(255, 184, 28, 0.3);
+            transform: translate(-50%, -50%) scale(1.1);
+            border-color: #FFB81C;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #eff4f2;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #006747;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #FFB81C;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #e6f9e6;
+            color: #006747;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #006747, #FFB81C);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #FFD700;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .kerala-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .kerala-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .kerala-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .kerala-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 1rem;
+                padding: 8px 18px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .kerala-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .kerala-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 14px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .kerala-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .kerala-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 12px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Kerala Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Kerala's Culinary Treasures</h1>
+            <p>Explore the rich flavors from God's Own Country</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kerala's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="kerala-map-container">
+                <img src="/canteen/static/images/kerala.jpg" class="kerala-map-img">
+                
+                <!-- 14 Districts of Kerala -->
+                <!-- Inside the kerala-map-container div, after the map image -->
+                <div class="district" style="top:85%; left:55%;" data-district="thiruvananthapuram">Thiruvananthapuram</div>
+                <div class="district" style="top:80%; left:62%;" data-district="kollam">Kollam</div>
+                <div class="district" style="top:75%; left:60%;" data-district="pathanamthitta">Pathanamthitta</div>
+                <div class="district" style="top:70%; left:61%;" data-district="alappuzha">Alappuzha</div>
+                <div class="district" style="top:65%; left:60%;" data-district="kottayam">Kottayam</div>
+                <div class="district" style="top:60%; left:62%;" data-district="idukki">Idukki</div>
+                <div class="district" style="top:55%; left:57%;" data-district="ernakulam">Ernakulam</div>
+                <div class="district" style="top:50%; left:58%;" data-district="thrissur">Thrissur</div>
+                <div class="district" style="top:45%; left:56%;" data-district="palakkad">Palakkad</div>
+                <div class="district" style="top:40%; left:54%;" data-district="malappuram">Malappuram</div>
+                <div class="district" style="top:35%; left:54%;" data-district="kozhikode">Kozhikode</div>
+                <div class="district" style="top:30%; left:45%;" data-district="wayanad">Wayanad</div>
+                <div class="district" style="top:25%; left:40%;" data-district="kannur">Kannur</div>
+                <div class="district" style="top:20%; left:32%;" data-district="kasargod">Kasaragod</div>
+                <!-- District Tooltips -->
+                <div id="thiruvananthapuram-tooltip" class="tooltip">
+                    <img src="https://th-i.thgim.com/public/incoming/xpc3ac/article67243896.ece/alternates/LANDSCAPE_1200/CCI_UDHindu_KSL_UB37MKLHS_R1597934239_5_7deb33b7-7cd6-4f3a-a6d0-d743c08cde4c.jpg" alt="Thiruvananthapuram Sadya">
+                    <h3>Thiruvananthapuram Sadya</h3>
+                    <p>The grand vegetarian feast served on banana leaves, featuring over 20 dishes including sambar, avial, thoran, and payasam. The capital's version is known for its unique balance of flavors.</p>
+                    <div class="spices">
+                        <h4>Key Spices & Ingredients:</h4>
+                        <ul>
+                            <li>Coconut</li>
+                            <li>Curry leaves</li>
+                            <li>Mustard seeds</li>
+                            <li>Green chilies</li>
+                            <li>Turmeric</li>
+                            <li>Asafoetida</li>
+                            <li>Tamarind</li>
+                            <li>Jaggery</li>
+                            <li>Rice</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kollam-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prod/recipe_images/transcribe/accompaniment/01_Karimeen_Pollichathu.webp" alt="Kollam Karimeen Pollichathu">
+                    <h3>Karimeen Pollichathu</h3>
+                    <p>Pearl spot fish marinated in spices, wrapped in banana leaf and grilled or steamed. Kollam's coastal version is particularly famous for its perfect spice blend.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Pearl spot fish</li>
+                            <li>Coconut oil</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                            <li>Ginger</li>
+                            <li>Red chili powder</li>
+                            <li>Pepper</li>
+                            <li>Banana leaf</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="pathanamthitta-tooltip" class="tooltip">
+                    <img src="https://gbc-cdn-public-media.azureedge.net/img16469.768x512.jpg" alt="Pathanamthitta Kappa Meen Curry">
+                    <h3>Kappa Meen Curry</h3>
+                    <p>Tapioca with spicy fish curry, a staple dish in Pathanamthitta. The combination of soft kappa with tangy fish curry is a local favorite.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Tapioca</li>
+                            <li>Fish (usually karimeen or sardines)</li>
+                            <li>Kokum</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                            <li>Green chilies</li>
+                            <li>Coconut milk</li>
+                            <li>Curry leaves</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="alappuzha-tooltip" class="tooltip">
+                    <img src="https://mozismenu.com/wp-content/uploads/2017/07/Meen-Vevichathu-2.jpg" alt="Alappuzha Meen Vevichathu">
+                    <h3>Meen Vevichathu</h3>
+                    <p>Fiery red fish curry from the backwaters of Alappuzha, made with kodampuli (Malabar tamarind) and coconut oil. Known for its intense flavors.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Fish (traditionally karimeen)</li>
+                            <li>Kodampuli</li>
+                            <li>Red chili powder</li>
+                            <li>Coconut oil</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                            <li>Fenugreek</li>
+                            <li>Curry leaves</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kottayam-tooltip" class="tooltip">
+                    <img src="https://4.bp.blogspot.com/-liiUevpmRkE/Vvf_RR9n5KI/AAAAAAAAV0Q/4RrQdSiLupk1_aSPuspQfCeooGKuQRqTg/s1600/Beef%2BUlarthiyathu%2B%25283%2529%2B-%2B1.jpg" alt="Kottayam Nadan Beef">
+                    <h3>Nadan Beef Ularthiyathu</h3>
+                    <p>Spicy dry beef fry cooked with Kerala spices, a signature dish of Kottayam's Christian community. Slow-cooked to perfection with coconut pieces.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Beef</li>
+                            <li>Coconut pieces</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                            <li>Ginger</li>
+                            <li>Coriander powder</li>
+                            <li>Pepper</li>
+                            <li>Fennel</li>
+                            <li>Coconut oil</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="idukki-tooltip" class="tooltip">
+                    <img src="https://4.bp.blogspot.com/-fU3h_m2_Bu8/WO2xaBkVy6I/AAAAAAAAGiQ/uJwr-fcwx3I_39BNj-yx8i_g_tEKvxgWwCEw/s1600/Payaru%2BKanji%2B-%2BTop.JPG" alt="Idukki Kanji Payar">
+                    <h3>Kanji Payar</h3>
+                    <p>Simple yet nutritious rice porridge with black gram curry, a staple breakfast in Idukki's high ranges. Often served with pappadam and chammanthi.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Red rice</li>
+                            <li>Black gram (payar)</li>
+                            <li>Coconut</li>
+                            <li>Green chilies</li>
+                            <li>Shallots</li>
+                            <li>Curry leaves</li>
+                            <li>Coconut oil</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ernakulam-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prodarticles/ln1j9x0luf.webp?impolicy=slurrp-20210601&width=1200&height=900&q=75" alt="Ernakulam Appam Stew">
+                    <h3>Appam with Stew</h3>
+                    <p>Soft lacy hoppers served with mild coconut milk-based vegetable or meat stew, a breakfast specialty from Kochi (Ernakulam).</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice flour</li>
+                            <li>Coconut milk</li>
+                            <li>Yeast</li>
+                            <li>Potatoes</li>
+                            <li>Carrots</li>
+                            <li>Green peas</li>
+                            <li>Cardamom</li>
+                            <li>Cloves</li>
+                            <li>Cinnamon</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="thrissur-tooltip" class="tooltip">
+                    <img src="https://i.pinimg.com/736x/04/97/2e/04972ebac0750b0a4841aee67fb28c8a.jpg" alt="Thrissur Vellayappam">
+                    <h3>Vellayappam</h3>
+                    <p>Soft, fluffy rice pancakes with crispy edges, a Thrissur specialty often served with kadala curry or meat dishes. Made with fermented rice batter and coconut milk.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice flour</li>
+                            <li>Coconut milk</li>
+                            <li>Yeast</li>
+                            <li>Cooked rice</li>
+                            <li>Sugar</li>
+                            <li>Salt</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="palakkad-tooltip" class="tooltip">
+                    <img src="https://www.bruitemagazine.com/wp-content/uploads/2023/04/Avial-e1680362849818.jpeg" alt="Palakkad Avial">
+                    <h3>Palakkad Avial</h3>
+                    <p>Mixed vegetable curry in coconut-yogurt sauce, the Palakkad version is known for its unique preparation method and perfect balance of flavors.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mixed vegetables</li>
+                            <li>Coconut</li>
+                            <li>Green chilies</li>
+                            <li>Cumin</li>
+                            <li>Curd</li>
+                            <li>Coconut oil</li>
+                            <li>Curry leaves</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="malappuram-tooltip" class="tooltip">
+                    <img src="https://melam.com/wp-content/uploads/2022/12/thalassery-biriyani.jpg" alt="Malappuram Thalassery Biriyani">
+                    <h3>Thalassery Biriyani</h3>
+                    <p>Famous Malabar biriyani with small-grained khaima rice, chicken, and unique blend of spices. The Malappuram version is particularly aromatic.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Khaima rice</li>
+                            <li>Chicken</li>
+                            <li>Fennel seeds</li>
+                            <li>Star anise</li>
+                            <li>Bay leaves</li>
+                            <li>Cardamom</li>
+                            <li>Cinnamon</li>
+                            <li>Cloves</li>
+                            <li>Fried onions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kozhikode-tooltip" class="tooltip">
+                    <img src="https://www.sweetkadai.com/506-large_default/buy-kozhikode-tender-coconut-halwa-online.jpg" alt="Kozhikode Moplah Cuisine">
+                    <h3>Kozhikode Halwa</h3>
+                    <p>Sweet, sticky confection made from wheat, sugar and ghee, flavored with cardamom. The Kozhikode version is famous for its unique texture and taste.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Wheat flour</li>
+                            <li>Sugar</li>
+                            <li>Ghee</li>
+                            <li>Cardamom</li>
+                            <li>Cashews</li>
+                            <li>Raisins</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="wayanad-tooltip" class="tooltip">
+                    <img src="https://4.bp.blogspot.com/-zGlVHjUdlZE/TwWISzBh2NI/AAAAAAAAAaY/T47xiZJIu2c/s1600/2009012250800201.jpg" alt="Wayanad Tribal Cuisine">
+                    <h3>Wayanad Tribal Cuisine</h3>
+                    <p>Traditional dishes using local ingredients like bamboo rice, wild mushrooms and forest greens. Includes specialties like pathiri and wild boar curry.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Bamboo rice</li>
+                            <li>Wild mushrooms</li>
+                            <li>Forest greens</li>
+                            <li>Local spices</li>
+                            <li>Coconut</li>
+                            <li>Tamarind</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kannur-tooltip" class="tooltip">
+                    <img src="https://miro.medium.com/v2/resize:fit:800/1*8nNtDHHt3_grI1Edpne42A.jpeg" alt="Kannur Thattukada">
+                    <h3>Kannur Thattukada</h3>
+                    <p>Street food culture from Kannur featuring specialties like kappa biriyani, kozhi porichathu (fried chicken), and parotta with beef curry.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Parotta</li>
+                            <li>Beef</li>
+                            <li>Tapioca</li>
+                            <li>Chicken</li>
+                            <li>Spice blends</li>
+                            <li>Coconut oil</li>
+                            <li>Shallots</li>
+                            <li>Garlic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kasargod-tooltip" class="tooltip">
+                    <img src="https://www.ruchikrandhap.com/wp-content/uploads/2012/08/Kori-Rotti-3-1.jpg" alt="Kasargod Kori Rotti">
+                    <h3>Kori Rotti</h3>
+                    <p>Crispy rice wafers served with spicy chicken curry, a signature dish from Kasaragod's Muslim community. The curry is rich with coconut and spices.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chicken</li>
+                            <li>Rice wafers</li>
+                            <li>Coconut</li>
+                            <li>Red chilies</li>
+                            <li>Coriander seeds</li>
+                            <li>Cumin</li>
+                            <li>Fenugreek</li>
+                            <li>Curry leaves</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Kerala Food Map | Celebrating Authentic Kerala Cuisine</p>
+            <p>From backwater delicacies to Malabar feasts - experience the flavors of God's Own Country</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.kerala-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uttarakhand's Culinary Map | Signature Dishes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background: linear-gradient(135deg, #e6e6fa 0%, #ffffff 100%);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ef0daf, #edebf0);
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #000;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #f410a4;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ee0aa2;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://travelwarm.com/wp-content/uploads/2020/07/1187.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ec08ab;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #f00bb7;
+        }
+        
+        .btn:hover {
+            background: #f008b6;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #e90cbc;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .uk-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #f1e6ef;
+        }
+        
+        .uk-map-img {
+            width: 100%;
+            height: auto;
+            border: 2px solid #ece5ea;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .region {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 2px solid #f4e8f0;
+            font-size: 0.95rem;
+            color: #000;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .region:hover {
+            background: #fff;
+            color: #e810dd;
+            box-shadow: 0 5px 15px rgba(247, 5, 211, 0.3);
+            transform: translate(-50%, -50%) scale(1.1);
+            border-color: #e8e2e7;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 320px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #e21cb4;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #f315a5;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1rem;
+            color: #000;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #d8bfd8;
+            color: #000;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #e712ae, #f6eef5);
+            color: #000;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #ee0aa5;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .uk-map-container {
+                padding: 1.5rem;
+            }
+            
+            .region {
+                font-size: 0.85rem;
+                padding: 6px 14px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .region {
+                font-size: 0.8rem;
+                padding: 5px 12px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Uttarakhand Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Regions</a></li>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Uttarakhand's Culinary Treasures</h1>
+            <p>"Uttarakhand is where the Himalayas kiss the sky and rivers bless the land.
+Come for the adventure, stay for the divinity that touches your heart."</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Uttarakhand's Signature Dishes</h2>
+                <p>Hover or tap on regions to discover their culinary specialties</p>
+            </div>
+            
+            <div class="uk-map-container">
+                <!-- Replace with your Uttarakhand map image -->
+                <img src="/canteen/static/images/uttarakhand.jpg" alt="Uttarakhand Map" class="uk-map-img">
+                
+                <!-- Regions of Uttarakhand -->
+                <div class="region" style="top:30%; left:40%;" data-region="dehradun">Dehradun</div>
+                <div class="region" style="top:50%; left:35%;" data-region="nainital">Nainital</div>
+                <div class="region" style="top:60%; left:45%;" data-region="almora">Almora</div>
+                <div class="region" style="top:40%; left:30%;" data-region="haridwar">Haridwar</div>
+                <div class="region" style="top:65%; left:47%;" data-region="rudraprayag">Rudraprayag</div>
+                <div class="region" style="top:25%; left:40%;" data-region="uttarkashi">Uttarkashi</div>
+                <div class="region" style="top:55%; left:25%;" data-region="pithoragarh">Pithoragarh</div>
+                <div class="region" style="top:43%; left:50%;" data-region="pauri">Pauri</div>
+                <div class="region" style="top:65%; left:64%;" data-region="chamoli">Chamoli</div>
+                <div class="region" style="top:45%; left:25%;" data-region="bageshwar">Bageshwar</div>
+                <div class="region" style="top:25%; left:25%;" data-region="tehri">Tehri</div>
+                <div class="region" style="top:55%; left:57%;" data-region="udhamsinghnagar">Udham Singh Nagar</div>
+                <div class="region" style="top:35%; left:60%;" data-region="champawat">Champawat</div>
+                
+                <!-- Region Tooltips -->
+                <div id="dehradun-tooltip" class="tooltip">
+                    <img src="https://daajupahadi.com/wp-content/uploads/2023/09/11e87f5a-3178-4cee-8c68-d66d14f62698-e1693981042285.jpeg" alt="Gahat Ki Dal">
+                    <h3>Gahat Ki Dal</h3>
+                    <p>Nutritious lentil soup made with horse gram, a Dehradun specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Horse Gram</li>
+                            <li>Garlic</li>
+                            <li>Cumin</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="nainital-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prod/recipe_images/better-butter/bhatt-ki-churkani_3R1L3LG6309L0LQVXVJ3.webp" alt="Bhatt Ki Churkani">
+                    <h3>Bhatt Ki Churkani</h3>
+                    <p>Black soybean curry cooked in local spices, a Nainital favorite.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Black Soybeans</li>
+                            <li>Mustard Oil</li>
+                            <li>Coriander</li>
+                            <li>Ginger</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="almora-tooltip" class="tooltip">
+                    <img src="https://uttarakhandfoods.com/wp-content/uploads/2018/05/badi-sabzi.jpg" alt="Baadi">
+                    
+                    <h3>Baadi</h3>
+                    <p>Nutritious dish made from black chickpeas, an Almora specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Black Chickpeas</li>
+                            <li>Rice Flour</li>
+                            <li>Turmeric</li>
+                            <li>Cumin</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="haridwar-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prodarticles/4mqwez4rhbd.webp" alt="Kachmauli">
+                    <h3>Kachmauli</h3>
+                    <p>Spicy lamb dish cooked with local herbs, popular in Haridwar.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Lamb</li>
+                            <li>Mustard Oil</li>
+                            <li>Garlic</li>
+                            <li>Local Herbs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="rudraprayag-tooltip" class="tooltip">
+                    <img src="https://visituttarakhand.org/wp-content/uploads/2024/04/What-is-the-Phaanu-Recipe_-Origins-Health-Benefits-Tips-1024x576.png" alt="Phaanu">
+                    <h3>Phaanu</h3>
+                    <p>Lentil-based dish slow-cooked overnight, a Rudraprayag specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mixed Lentils</li>
+                            <li>Ghee</li>
+                            <li>Cumin</li>
+                            <li>Asafoetida</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="uttarkashi-tooltip" class="tooltip">
+                    <img src="https://1.bp.blogspot.com/-mB6iOpoTgDI/XjO2UMH0GiI/AAAAAAAAgKw/DFc3pNFET_c-9vPgRWC-D9nMWgxRuN22gCLcBGAsYHQ/s1600/IMG_8011%2B-%2BCopy.JPG" alt="Chainsoo">
+                    <h3>Chainsoo</h3>
+                    <p>Protein-rich black gram dish, a staple in Uttarkashi.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Black Gram</li>
+                            <li>Garlic</li>
+                            <li>Coriander</li>
+                            <li>Cumin</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="pithoragarh-tooltip" class="tooltip">
+                    <img src="https://recipes.timesofindia.com/thumb/58974496.cms?imgsize=47691&width=800&height=800" alt="Jhangora Ki Kheer">
+                    <h3>Jhangora Ki Kheer</h3>
+                    <p>Dessert made with barnyard millet, a Pithoragarh specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Barnyard Millet</li>
+                            <li>Milk</li>
+                            <li>Jaggery</li>
+                            <li>Cardamom</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="pauri-tooltip" class="tooltip">
+                    <img src="https://www.whiskaffair.com/wp-content/uploads/2022/03/Aloo-ke-Gutke-2-1-1200x1800.jpg" alt="Aloo Ke Gutke">
+                    <h3>Aloo Ke Gutke</h3>
+                    <p>Spicy potato dish tempered with local spices, a Pauri favorite.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Potatoes</li>
+                            <li>Cumin</li>
+                            <li>Coriander</li>
+                            <li>Red Chili</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="chamoli-tooltip" class="tooltip">
+                    <img src="https://www.awesomecuisine.com/wp-content/uploads/2025/02/Kafuli--585x390.jpg" alt="Kafuli">
+                    <h3>Kafuli</h3>
+                    <p>Green leafy vegetable curry thickened with rice paste, Chamoli's pride.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Spinach</li>
+                            <li>Fenugreek Leaves</li>
+                            <li>Rice Paste</li>
+                            <li>Garlic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bageshwar-tooltip" class="tooltip">
+                    <img src="https://aboututtarakhand.com/wp-content/uploads/2023/09/uttarakhand-food-aloo-tamatar-ka-jhol-1200x800-1.jpg" alt="Rus">
+                    <h3>Rus</h3>
+                    <p>Thick gravy made from black soybeans, a Bageshwar specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Black Soybeans</li>
+                            <li>Ghee</li>
+                            <li>Cumin</li>
+                            <li>Garlic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="tehri-tooltip" class="tooltip">
+                    <img src="https://static.india.com/wp-content/uploads/2017/10/Arsa.jpg" alt="Arsa">
+                    <h3>Arsa</h3>
+                    <p>Sweet rice flour cookies made during festivals in Tehri.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice Flour</li>
+                            <li>Jaggery</li>
+                            <li>Ghee</li>
+                            <li>Sesame Seeds</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="udhamsinghnagar-tooltip" class="tooltip">
+                    <img src="https://www.whiskaffair.com/wp-content/uploads/2022/04/Bhang-Ki-Chutney-2-1-1200x1800.jpg" alt="Bhang Ki Chutney">
+                    <h3>Bhang Ki Chutney</h3>
+                    <p>Cannabis seed chutney with tangy flavors, popular in Udham Singh Nagar.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Cannabis Seeds</li>
+                            <li>Lemon Juice</li>
+                            <li>Green Chili</li>
+                            <li>Coriander</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="champawat-tooltip" class="tooltip">
+                    <img src="https://assets.zeezest.com/images/PROD_212_1676895616478_thumb_800.png" alt="Sisunak Saag">
+                    <h3>Sisunak Saag</h3>
+                    <p>Nutritious leafy vegetable dish, a Champawat specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Nettle Leaves</li>
+                            <li>Mustard Oil</li>
+                            <li>Garlic</li>
+                            <li>Cumin</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Uttarakhand Food Map | Celebrating Pahadi Cuisine</p>
+            <p>Explore the rich culinary heritage of the Himalayas</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const regions = document.querySelectorAll('.region');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, region) {
+                const regionRect = region.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.uk-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = regionRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = regionRect.left - mapRect.left + (regionRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                if (top < 10) {
+                    top = regionRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(region) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const regionId = region.getAttribute('data-region');
+                const tooltip = document.getElementById(`${regionId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, region);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(region) {
+                const regionId = region.getAttribute('data-region');
+                const tooltip = document.getElementById(`${regionId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            regions.forEach(region => {
+                region.addEventListener('mouseenter', () => showTooltip(region));
+                region.addEventListener('mouseleave', () => hideTooltip(region));
+                
+                region.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const regionId = e.target.getAttribute('data-region');
+                    const tooltip = document.getElementById(`${regionId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('region') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const regionId = activeTooltip.id.replace('-tooltip', '');
+                    const region = document.querySelector(`[data-region="${regionId}"]`);
+                    if (region) {
+                        positionTooltip(activeTooltip, region);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

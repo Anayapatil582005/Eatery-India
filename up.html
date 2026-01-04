@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uttar Pradesh's Culinary Map | Signature Dishes</title>
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* ===== HEADER STYLES ===== */
+        header {
+            background: linear-gradient(135deg, #FF9933, #138808);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #000080;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #000080;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: url('https://www.holidify.com/images/bgImages/UTTAR-PRADESH.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #138808;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #FF9933;
+        }
+        
+        .btn:hover {
+            background: #0a5a04;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #138808;
+        }
+        
+        /* ===== MAP SECTION ===== */
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #000080;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .up-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #ebeae8;
+        }
+        
+        .up-map-img {
+            width: 100%;
+            height: auto;
+            border: 2px solid #e6ede5;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 2px solid #ececf6;
+            font-size: 0.95rem;
+            color: #000080;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .district:hover {
+            background: #fff;
+            color: #138808;
+            box-shadow: 0 5px 15px rgba(19, 136, 8, 0.3);
+            transform: translate(-50%, -50%) scale(1.1);
+            border-color: #e4ebe3;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 320px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #FF9933;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #138808;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1rem;
+            color: #000080;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #FFD700;
+            color: #000080;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* ===== FOOTER STYLES ===== */
+        footer {
+            background: linear-gradient(135deg, #FF9933, #138808);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #000080;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+        }
+        
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .up-map-container {
+                padding: 1.5rem;
+            }
+            
+            .district {
+                font-size: 0.85rem;
+                padding: 6px 14px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 12px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Uttar Pradesh Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Uttar Pradesh's Culinary Treasures</h1>
+            <p>Explore the diverse flavors from the heartland of India</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Uttar Pradesh's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="up-map-container">
+                <!-- Replace with your Uttar Pradesh map image -->
+                <img src="/canteen/static/images/uttar-pradesh.jpg" alt="Uttar Pradesh Map" class="up-map-img">
+                
+                <!-- Selected Districts of Uttar Pradesh -->
+                <div class="district" style="top:23%; left:20%;" data-district="saharanpur">Saharanpur</div>
+                <div class="district" style="top:30%; left:28%;" data-district="meerut">Meerut</div>
+                <div class="district" style="top:35%; left:40%;" data-district="ghaziabad">Ghaziabad</div>
+                <div class="district" style="top:38%; left:22%;" data-district="lucknow">Lucknow</div>
+                <div class="district" style="top:45%; left:37%;" data-district="varanasi">Varanasi</div>
+                <div class="district" style="top:56%; left:40%;" data-district="allahabad">Prayagraj</div>
+                <div class="district" style="top:45%; left:54%;" data-district="gorakhpur">Gorakhpur</div>
+                <div class="district" style="top:50%; left:75%;" data-district="ayodhya">Ayodhya</div>
+                <div class="district" style="top:55%; left:65%;" data-district="kanpur">Kanpur</div>
+                <div class="district" style="top:60%; left:55%;" data-district="agra">Agra</div>
+                <div class="district" style="top:65%; left:45%;" data-district="mathura">Mathura</div>
+                <div class="district" style="top:68%; left:75%;" data-district="aligarh">Aligarh</div>
+                <div class="district" style="top:61%; left:70%;" data-district="bareilly">Bareilly</div>
+                <div class="district" style="top:70%; left:60%;" data-district="moradabad">Moradabad</div>
+                
+                <!-- District Tooltips -->
+                <div id="saharanpur-tooltip" class="tooltip">
+                    <img src="https://static.toiimg.com/photo/75107900.cms" alt="Golgappa">
+                    <h3>Saharanpur Golgappa</h3>
+                    <p>Crispy puris filled with spicy potato mixture and tangy tamarind water, with Saharanpur's distinctive sweet-spicy balance.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Semolina Puris</li>
+                            <li>Boondi</li>
+                            <li>Tamarind Chutney</li>
+                            <li>Mint Water</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="meerut-tooltip" class="tooltip">
+                    <img src="https://www.sanjanafeasts.co.uk/wp-content/uploads/2023/04/Vegan-Korma-recipe-with-Tofu-683x1024.jpg.webp" alt="Meerut Korma">
+                    <h3>Meeruti Korma</h3>
+                    <p>Rich, creamy curry made with yogurt, cream and aromatic spices, featuring Meerut's signature spice blend.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Cardamom</li>
+                            <li>Nutmeg</li>
+                            <li>Mace</li>
+                            <li>Saffron</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ghaziabad-tooltip" class="tooltip">
+                    <img src="https://tasteofindiabrookfield.com/wp-content/uploads/2023/08/Untitled-design-20.png" alt="Aloo Tikki">
+                    <h3>Ghaziabad Aloo Tikki</h3>
+                    <p>Spiced potato patties served with chutneys, Ghaziabad style with extra crispiness and flavorful stuffing.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Potatoes</li>
+                            <li>Peas</li>
+                            <li>Coriander</li>
+                            <li>Chaat Masala</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="lucknow-tooltip" class="tooltip">
+                    <img src="https://www.recipesaresimple.com/wp-content/uploads/2021/09/lucknowi-chicken-biryani-recipe.jpeg" alt="Lucknowi Biryani">
+                    <h3>Lucknowi Biryani</h3>
+                    <p>Fragrant rice dish cooked with tender meat and aromatic spices using the dum pukht method.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Saffron</li>
+                            <li>Kewra Water</li>
+                            <li>Star Anise</li>
+                            <li>Mace</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="varanasi-tooltip" class="tooltip">
+                    <img src="https://i.pinimg.com/originals/63/90/0c/63900ce215fa3274d14304e0e6e9c2c0.jpg" alt="Malaiyo">
+                    <h3>Banarasi Malaiyo</h3>
+                    <p>Frothy milk dessert flavored with saffron and cardamom, a winter specialty of Varanasi.</p>
+                    <div class="spices">
+                        <h4>Key Flavors:</h4>
+                        <ul>
+                            <li>Saffron</li>
+                            <li>Cardamom</li>
+                            <li>Rose Water</li>
+                            <li>Pistachio</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="allahabad-tooltip" class="tooltip">
+                    <img src="https://i.ytimg.com/vi/sV-uZb-JuV4/maxresdefault.jpg" alt="Kachori">
+                    <h3>Prayagraj Kachori</h3>
+                    <p>Flaky deep-fried pastry stuffed with spiced lentil mixture, served with potato curry.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Urad Dal</li>
+                            <li>Fennel Seeds</li>
+                            <li>Asafoetida</li>
+                            <li>Coriander</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="gorakhpur-tooltip" class="tooltip">
+                    <img src="https://i.pinimg.com/736x/3e/6c/97/3e6c9749bd76b5f0208d14b3a95759b4.jpg" alt="Tehari">
+                    <h3>Gorakhpuri Tehari</h3>
+                    <p>Yellow rice dish cooked with spices and vegetables, Gorakhpur's vegetarian version of biryani.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Turmeric</li>
+                            <li>Bay Leaf</li>
+                            <li>Cinnamon</li>
+                            <li>Green Cardamom</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ayodhya-tooltip" class="tooltip">
+                    <img src="https://www.manahotels.in/traveller/wp-content/uploads/2014/06/makhhaiya-lassi2-224x300.jpg" alt="Lassi">
+                    <h3>Ayodhya Makhania Lassi</h3>
+                    <p>Creamy yogurt drink flavored with saffron and rose, topped with thick malai.</p>
+                    <div class="spices">
+                        <h4>Key Flavors:</h4>
+                        <ul>
+                            <li>Saffron</li>
+                            <li>Rose Water</li>
+                            <li>Cardamom</li>
+                            <li>Pistachio</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kanpur-tooltip" class="tooltip">
+                    <img src="https://snapcook.in/wp-content/uploads/2017/05/vrat-ke-aloo-recipe-falahari-aloo-sabji-vrat-wale-aloo-M.jpg" alt="Aloo Sabzi">
+                    <h3>Kanpur wale Aloo</h3>
+                    <p>Potato curry cooked in mustard oil with Kanpur's special spice mix, served with poori.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Mustard Oil</li>
+                            <li>Fenugreek</li>
+                            <li>Nigella Seeds</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="agra-tooltip" class="tooltip">
+                    <img src="http://www.janprahari.com/wp-content/uploads/2017/02/agra-1.jpg" alt="Petha">
+                    <h3>Agra Ka Petha</h3>
+                    <p>Translucent soft candy made from ash gourd, a famous sweet from the city of Taj.</p>
+                    <div class="spices">
+                        <h4>Key Flavors:</h4>
+                        <ul>
+                            <li>Sugar Syrup</li>
+                            <li>Rose</li>
+                            <li>Saffron</li>
+                            <li>Pistachio</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="mathura-tooltip" class="tooltip">
+                    <img src="https://www.secondrecipe.com/wp-content/uploads/2017/08/mathura-peda-1.jpg" alt="Peda">
+                    <h3>Mathura Peda</h3>
+                    <p>Sweet milk fudge flavored with cardamom, the iconic sweet from Lord Krishna's birthplace.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Khoya</li>
+                            <li>Cardamom</li>
+                            <li>Sugar</li>
+                            <li>Saffron</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="aligarh-tooltip" class="tooltip">
+                    <img src="https://www.holidify.com/blog/wp-content/uploads/2015/09/parwal-mithai.jpg" alt="Mithai">
+                    <h3>Aligarh Ki Mithai</h3>
+                    <p>Famous milk-based sweet similar to peda but with Aligarh's unique texture and flavor.</p>
+                    <div class="spices">
+                        <h4>Key Flavors:</h4>
+                        <ul>
+                            <li>Khoya</li>
+                            <li>Cardamom</li>
+                            <li>Saffron</li>
+                            <li>Pistachio</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bareilly-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prodarticles/w58ljetzzhh.webp?impolicy=slurrp-20210601&width=1200&height=900&q=75" alt="Barfi">
+                    <h3>Bareilly Ki Barfi</h3>
+                    <p>Dense milk fudge with a distinctive grainy texture, a Bareilly specialty.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Khoya</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="moradabad-tooltip" class="tooltip">
+                    <img src="https://www.zedamagazine.com/wp-content/uploads/2018/06/Indian-Food-Samosa-Dish-HD-Wallpapers.jpg" alt="Samosa">
+                    <h3>Moradabadi Samosa</h3>
+                    <p>Extra crispy samosas with a spiced potato and pea filling, known for their perfect crunch.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Coriander</li>
+                            <li>Cumin</li>
+                            <li>Amchur</li>
+                            <li>Garam Masala</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Uttar Pradesh Food Map | Celebrating Awadhi & Mughlai Cuisine</p>
+            <p>From street food to royal feasts - experience the flavors of India's heartland</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.up-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

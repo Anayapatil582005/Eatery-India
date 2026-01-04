@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jammu & Kashmir's Culinary Map | Signature Dishes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2E7D32, #1565C0);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+        
+        nav ul li:nth-child(1) { animation-delay: 0.5s; }
+        nav ul li:nth-child(2) { animation-delay: 0.6s; }
+        nav ul li:nth-child(3) { animation-delay: 0.7s; }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FFD700;
+            transform: translateY(-2px);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFD700;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://wallpapercave.com/wp/wp2678227.jpg') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+            animation: zoomIn 1.5s ease-out;
+        }
+        
+        @keyframes zoomIn {
+            from {
+                transform: scale(1.1);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+            animation: slideUp 1s ease-out 0.5s both;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            animation: textGlow 3s infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            from {
+                text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            }
+            to {
+                text-shadow: 1px 1px 10px rgba(255, 255, 255, 0.5), 1px 1px 3px rgba(0,0,0,0.3);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1565C0;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 5px 15px rgba(21, 101, 192, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            }
+        }
+        
+        .btn:hover {
+            background: #2E7D32;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: none;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            animation: fadeIn 1s ease-out 0.8s both;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #1565C0;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #1565C0, #2E7D32);
+            border-radius: 2px;
+            animation: expandWidth 1s ease-out 1s both;
+        }
+        
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+        
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .jk-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 1px solid #eee;
+            animation: bounceIn 1s ease-out 1.2s both;
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .jk-map-img {
+            width: 100%;
+            height: auto;
+            border: 2px solid #ebeff3;
+            border-radius: 8px;
+            animation: fadeIn 1s ease-out 1.5s both;
+        }
+        
+        .region {
+            position: absolute;
+            background: rgba(255,255,255,0.8);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1px solid rgba(251, 245, 245, 0.927);
+            font-size: 0.95rem;
+            color: #1565C0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: regionPulse 3s infinite;
+        }
+        
+        @keyframes regionPulse {
+            0% {
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+            50% {
+                box-shadow: 0 2px 10px rgba(21, 101, 192, 0.3);
+            }
+            100% {
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+        }
+        
+        .region:hover {
+            background: white;
+            color: #2E7D32;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translate(-50%, -50%) scale(1.1);
+            animation: none;
+        }
+        
+        .region.active {
+            background: #FFD700;
+            color: #333;
+            transform: translate(-50%, -50%) scale(1.1);
+            animation: activePulse 1s infinite;
+        }
+        
+        @keyframes activePulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 320px;
+            z-index: 100;
+            display: none;
+            animation: tooltipFadeIn 0.5s ease-out;
+            border: 1px solid #eee;
+            transform-origin: center bottom;
+        }
+        
+        @keyframes tooltipFadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(10px) scale(0.9);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #eee;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            animation: imageFadeIn 0.5s ease-out 0.2s both;
+        }
+        
+        @keyframes imageFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .tooltip h3 {
+            color: #2E7D32;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            animation: slideInLeft 0.5s ease-out 0.3s both;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .tooltip p {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            animation: slideInRight 0.5s ease-out 0.4s both;
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            animation: fadeIn 0.5s ease-out 0.5s both;
+        }
+        
+        .spices h4 {
+            font-size: 1rem;
+            color: #1565C0;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #FFD700;
+            color: #333;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: spiceBounce 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .spices li:nth-child(1) { animation-delay: 0.6s; }
+        .spices li:nth-child(2) { animation-delay: 0.7s; }
+        .spices li:nth-child(3) { animation-delay: 0.8s; }
+        .spices li:nth-child(4) { animation-delay: 0.9s; }
+        
+        @keyframes spiceBounce {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        footer {
+            background: #1565C0;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            animation: fadeIn 1s ease-out 1.5s both;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+        }
+        
+        /* Floating animation for regions */
+        @keyframes float {
+            0% {
+                transform: translate(-50%, -50%) translateY(0px);
+            }
+            50% {
+                transform: translate(-50%, -50%) translateY(-5px);
+            }
+            100% {
+                transform: translate(-50%, -50%) translateY(0px);
+            }
+        }
+        
+        .region {
+            animation: float 3s ease-in-out infinite, regionPulse 3s infinite;
+        }
+        
+        .region:nth-child(1) { animation-delay: 0s, 0s; }
+        .region:nth-child(2) { animation-delay: 0.2s, 0s; }
+        .region:nth-child(3) { animation-delay: 0.4s, 0s; }
+        .region:nth-child(4) { animation-delay: 0.6s, 0s; }
+        .region:nth-child(5) { animation-delay: 0.8s, 0s; }
+        .region:nth-child(6) { animation-delay: 1s, 0s; }
+        .region:nth-child(7) { animation-delay: 1.2s, 0s; }
+        .region:nth-child(8) { animation-delay: 1.4s, 0s; }
+        .region:nth-child(9) { animation-delay: 1.6s, 0s; }
+        .region:nth-child(10) { animation-delay: 1.8s, 0s; }
+        .region:nth-child(11) { animation-delay: 2s, 0s; }
+        
+        /* Loading animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #1565C0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .jk-map-container {
+                padding: 1.5rem;
+            }
+            
+            .region {
+                font-size: 0.85rem;
+                padding: 5px 12px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .region {
+                font-size: 0.8rem;
+                padding: 4px 10px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">Jammu & Kashmir Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Regions</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Kashmir's Culinary Treasures</h1>
+            <p>"Jammu & Kashmir is where every meal is a feast and every guest is family. Come for the food, stay for the warmth that lingers in your heart."</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Jammu & Kashmir's Signature Dishes</h2>
+                <p>Hover or tap on regions to discover their culinary specialties</p>
+            </div>
+            
+            <div class="jk-map-container">
+                <img src="{{ url_for('static', filename='images/jammu_kashmir.jpg') }}" 
+                    alt="Jammu & Kashmir Map" 
+                    class="jk-map-img">
+            </div>
+
+
+                <!-- Regions positioned over the image -->
+                <div class="region" style="top:30%; left:30%;" data-region="kashmir-valley">Kashmir Valley</div>
+                <div class="region" style="top:60%; left:30%;" data-region="jammu">Jammu</div>
+                
+                <!-- Leh and Kargil positioned lower -->
+                <div class="region" style="top:70%; left:60%;" data-region="leh">Leh</div>
+                <div class="region" style="top:75%; left: 70%;" data-region="kargil">Kargil</div>
+                
+                <!-- Other regions -->
+                <div class="region" style="top:40%; left:35%;" data-region="pahalgam">Pahalgam</div>
+                <div class="region" style="top:50%; left:45%;" data-region="gulmarg">Gulmarg</div>
+                <div class="region" style="top:35%; left:48%;" data-region="sonamarg">Sonamarg</div>
+                <div class="region" style="top:70%; left:40%;" data-region="kathua">Kathua</div>
+                <div class="region" style="top:58%; left:50%;" data-region="udhampur">Udhampur</div>
+                <div class="region" style="top:45%; left:60%;" data-region="doda">Doda</div>
+                <div class="region" style="top:65%; left:55%;" data-region="poonch">Poonch</div>
+                
+                <!-- Region Tooltips -->
+                <div id="kashmir-valley-tooltip" class="tooltip">
+                    <img src="https://thumbs.dreamstime.com/z/traditional-indian-lamb-rogan-josh-basmati-rice-naan-elegant-tableware-traditional-indian-lamb-rogan-josh-basmati-340592829.jpg?w=992" alt="Rogan Josh">
+                    <h3>Rogan Josh</h3>
+                    <p>Aromatic lamb curry cooked with Kashmiri spices and yogurt. The deep red color comes from Kashmiri chilies and the dish is flavored with fennel and ginger.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Kashmiri Chili</li>
+                            <li>Fennel Powder</li>
+                            <li>Dry Ginger</li>
+                            <li>Asafoetida</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="jammu-tooltip" class="tooltip">
+                    <img src="https://www.spiceupthecurry.com/wp-content/uploads/2021/03/rajma-chawal-1.jpg" alt="Rajma Chawal">
+                    <h3>Rajma Chawal</h3>
+                    <p>Red kidney beans curry served with steamed rice, a staple comfort food in Jammu. The Jammu version has a thicker gravy and is less spicy than the Punjabi version.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Cumin</li>
+                            <li>Coriander</li>
+                            <li>Garam Masala</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="leh-tooltip" class="tooltip">
+                    <img src="https://static-blog.treebo.com/wp-content/uploads/2018/04/Webp.net-compress-image-3.jpg" alt="Skyu">
+                    <h3>Skyu</h3>
+                    <p>Traditional Ladakhi pasta dish made with wheat flour dough and root vegetables. Leh's version often includes locally grown potatoes and carrots.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Wheat Flour</li>
+                            <li>Potatoes</li>
+                            <li>Carrots</li>
+                            <li>Local Herbs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kargil-tooltip" class="tooltip">
+                    <img src="https://therecipeart.com/wp-content/uploads/2022/11/chhurpi-1024x500.jpg" alt="Chhurpi">
+                    <h3>Chhurpi</h3>
+                    <p>Hard cheese made from yak milk, a staple in Kargil. It's often added to soups or eaten as a snack, with a texture similar to parmesan.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Yak Milk</li>
+                            <li>Salt</li>
+                            <li>Herbs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="pahalgam-tooltip" class="tooltip">
+                    <img src="https://myfoodstory.com/wp-content/uploads/2021/08/Mutton-Yakhni-Pulao-2.jpg" alt="Yakhni">
+                    <h3>Yakhni</h3>
+                    <p>Delicate yogurt-based lamb curry flavored with bay leaves, cardamom and fennel. Pahalgam's version uses fresh mountain herbs for extra aroma.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Bay Leaf</li>
+                            <li>Green Cardamom</li>
+                            <li>Fennel</li>
+                            <li>Dry Mint</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="gulmarg-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prod/recipe_images/better-butter/gushtaba-a-kashmiri-delicacy-1611366201_7R1S05KJANYU69KTT1SA.webp" alt="Gushtaba">
+                    <h3>Gushtaba</h3>
+                    <p>Velvety meatballs in yogurt gravy, considered the "king of Kashmiri dishes". Traditionally served as the last dish at Wazwan feasts in Gulmarg.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Cardamom</li>
+                            <li>Cloves</li>
+                            <li>Cinnamon</li>
+                            <li>Fennel</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="sonamarg-tooltip" class="tooltip">
+                    <img src="https://cdn.cdnparenting.com/articles/2018/11/07123754/kashmiri-pulao-recipe_1147488269-1024x700.jpg" alt="Kashmiri Pulao">
+                    <h3>Kashmiri Pulao</h3>
+                    <p>Fragrant rice cooked with dry fruits, saffron and mild spices. Sonamarg's version includes locally grown apples and walnuts for a unique flavor.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Saffron</li>
+                            <li>Cardamom</li>
+                            <li>Cinnamon</li>
+                            <li>Bay Leaf</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kathua-tooltip" class="tooltip">
+                    <img src="https://5.imimg.com/data5/KR/IA/MY-5652539/meetha-ampapar-500x500.png" alt="Ampapar">
+                    <h3>Ampapar</h3>
+                    <p>Sun-dried apricot leather, a traditional sweet-sour snack from Kathua. Made from locally grown apricots, it's a perfect balance of sweet and tart flavors.</p>
+                    <div class="spices">
+                        <h4>Key Flavors:</h4>
+                        <ul>
+                            <li>Apricot</li>
+                            <li>Lemon Juice</li>
+                            <li>Cardamom</li>
+                            <li>Honey</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="udhampur-tooltip" class="tooltip">
+                    <img src="https://www.goatsonroad.com/wp-content/uploads/2019/05/Kaladi-Kulcha.jpg" alt="Kalaadi">
+                    <h3>Kalaadi</h3>
+                    <p>Traditional Himalayan cheese made from cow or goat milk. Udhampur's version is often fried and served with mint chutney as a popular street food.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Fresh Milk</li>
+                            <li>Lemon Juice</li>
+                            <li>Salt</li>
+                            <li>Herbs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="doda-tooltip" class="tooltip">
+                    <img src="https://lifeandtrendz.com/wp-content/uploads/2022/11/Momos-1024x675.jpg" alt="Kashmiri Momos">
+                    <h3>Kashmiri Momos</h3>
+                    <p>Steamed dumplings with meat or vegetable fillings, influenced by Tibetan cuisine. Doda's version often uses local mutton and mountain herbs.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Garlic</li>
+                            <li>Ginger</li>
+                            <li>Sichuan Pepper</li>
+                            <li>Coriander</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="poonch-tooltip" class="tooltip">
+                    <img src="https://www.seema.com/wp-content/uploads/2022/08/Kahwa2-1.jpg" alt="Kahwa">
+                    <h3>Kahwa</h3>
+                    <p>Traditional green tea preparation with saffron, spices and almonds. Poonch's version uses locally grown saffron and wild honey for sweetness.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Saffron</li>
+                            <li>Cardamom</li>
+                            <li>Cinnamon</li>
+                            <li>Almonds</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Jammu & Kashmir Food Map | Celebrating Kashmiri Cuisine</p>
+            <p>Explore the rich culinary heritage of the Himalayas</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Loading screen
+            window.addEventListener('load', function() {
+                const loader = document.getElementById('loader');
+                setTimeout(function() {
+                    loader.classList.add('hidden');
+                }, 1000);
+            });
+            
+            const regions = document.querySelectorAll('.region');
+            let activeTooltip = null;
+            let activeRegion = null;
+            
+            function positionTooltip(tooltip, region) {
+                const regionRect = region.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.jk-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = regionRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = regionRect.left - mapRect.left + (regionRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                if (top < 10) {
+                    top = regionRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(region) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    if (activeRegion) {
+                        activeRegion.classList.remove('active');
+                    }
+                }
+                
+                const regionId = region.getAttribute('data-region');
+                const tooltip = document.getElementById(`${regionId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, region);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                    activeRegion = region;
+                    region.classList.add('active');
+                }
+            }
+            
+            function hideTooltip(region) {
+                const regionId = region.getAttribute('data-region');
+                const tooltip = document.getElementById(`${regionId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                    activeRegion.classList.remove('active');
+                    activeRegion = null;
+                }
+            }
+            
+            regions.forEach(region => {
+                region.addEventListener('mouseenter', () => showTooltip(region));
+                region.addEventListener('mouseleave', () => hideTooltip(region));
+                
+                region.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const regionId = e.target.getAttribute('data-region');
+                    const tooltip = document.getElementById(`${regionId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                        activeRegion.classList.remove('active');
+                        activeRegion = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            // Scroll animation implementation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', fadeInOnScroll);
+            // Initial check in case elements are already in view
+            fadeInOnScroll();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjab's Culinary Map | Signature Dishes</title>
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* ===== HEADER STYLES ===== */
+        header {
+            background: linear-gradient(135deg, #FF9933, #E34234);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.7s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFD700;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: url('https://plus.unsplash.com/premium_photo-1697730331435-92e07494db43?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cHVuamFiJTIwaW5kaWF8ZW58MHx8MHx8fDA%3D') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+            animation: zoomIn 20s infinite alternate;
+        }
+        
+        @keyframes zoomIn {
+            from {
+                background-size: 100%;
+            }
+            to {
+                background-size: 110%;
+            }
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #E34234;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .btn:hover {
+            background: #FF9933;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: none;
+        }
+        
+        /* ===== MAP SECTION ===== */
+        .map-section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-out 0.8s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #000080;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .punjab-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 1px solid #eee;
+            animation: scaleIn 0.8s ease-out 1s both;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .punjab-map {
+            width: 100%;
+            height: auto;
+            background-color: #f5f5f5;
+            border: 2px solid #e7e7ef;
+            border-radius: 8px;
+            transition: transform 0.5s;
+        }
+        
+        .punjab-map:hover {
+            transform: scale(1.01);
+        }
+        
+        /* ===== DISTRICT STYLES ===== */
+        .district {
+            position: absolute;
+            background: rgba(255,255,255,0.3);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1px solid rgba(243, 243, 249, 0.958);
+            font-size: 0.95rem;
+            color: #000080;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: districtPulse 3s infinite;
+        }
+        
+        @keyframes districtPulse {
+            0%, 100% {
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+            50% {
+                box-shadow: 0 2px 15px rgba(227, 66, 52, 0.4);
+            }
+        }
+        
+        .district:hover {
+            background: white;
+            color: #E34234;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translate(-50%, -50%) scale(1.1);
+            animation: none;
+        }
+        
+        /* District entrance animations */
+        .district:nth-child(1) { animation-delay: 1.2s; }
+        .district:nth-child(2) { animation-delay: 1.3s; }
+        .district:nth-child(3) { animation-delay: 1.4s; }
+        .district:nth-child(4) { animation-delay: 1.5s; }
+        .district:nth-child(5) { animation-delay: 1.6s; }
+        .district:nth-child(6) { animation-delay: 1.7s; }
+        .district:nth-child(7) { animation-delay: 1.8s; }
+        .district:nth-child(8) { animation-delay: 1.9s; }
+        .district:nth-child(9) { animation-delay: 2.0s; }
+        .district:nth-child(10) { animation-delay: 2.1s; }
+        .district:nth-child(11) { animation-delay: 2.2s; }
+        .district:nth-child(12) { animation-delay: 2.3s; }
+        .district:nth-child(13) { animation-delay: 2.4s; }
+        .district:nth-child(14) { animation-delay: 2.5s; }
+        .district:nth-child(15) { animation-delay: 2.6s; }
+        .district:nth-child(16) { animation-delay: 2.7s; }
+        .district:nth-child(17) { animation-delay: 2.8s; }
+        .district:nth-child(18) { animation-delay: 2.9s; }
+        .district:nth-child(19) { animation-delay: 3.0s; }
+        .district:nth-child(20) { animation-delay: 3.1s; }
+        .district:nth-child(21) { animation-delay: 3.2s; }
+        .district:nth-child(22) { animation-delay: 3.3s; }
+        .district:nth-child(23) { animation-delay: 3.4s; }
+        
+        /* ===== TOOLTIP STYLES ===== */
+        .tooltip {
+            position: absolute;
+            background: rgb(10, 10, 10);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 320px;
+            z-index: 100;
+            display: none;
+            animation: tooltipFadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            border: 1px solid #eee;
+            transform-origin: center bottom;
+        }
+        
+        @keyframes tooltipFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #eee;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.5s;
+        }
+        
+        .tooltip:hover img {
+            transform: scale(1.03);
+        }
+        
+        .tooltip h3 {
+            color: #E34234;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+        }
+        
+        .tooltip p {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+        }
+        
+        .spices h4 {
+            font-size: 1rem;
+            color: #000080;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #FFD700;
+            color: #333;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: spiceSlideIn 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        @keyframes spiceSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Stagger spice animations */
+        .spices li:nth-child(1) { animation-delay: 0.1s; }
+        .spices li:nth-child(2) { animation-delay: 0.2s; }
+        .spices li:nth-child(3) { animation-delay: 0.3s; }
+        .spices li:nth-child(4) { animation-delay: 0.4s; }
+        
+        /* ===== FOOTER STYLES ===== */
+        footer {
+            background: #000080;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+        }
+        
+        /* ===== LOADING ANIMATION ===== */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-spinner {
+            width: 64px;
+            height: 64px;
+            border: 5px solid rgba(255, 153, 51, 0.2);
+            border-radius: 50%;
+            border-top: 5px solid #FF9933;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .punjab-map-container {
+                padding: 1.5rem;
+            }
+            
+            .district {
+                font-size: 0.85rem;
+                padding: 5px 12px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 4px 10px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">Punjab Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Punjab's Culinary Heritage</h1>
+            <p>"Punjab is where every meal is a feast and every guest is family.
+Come for the food, stay for the warmth that lingers in your heart."</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Punjab's Signature Dishes</h2>
+                <p>Hover or tap on district names to discover their culinary specialties</p>
+            </div>
+            
+            <div class="punjab-map-container">
+                <img src="/canteen/static/images/punjab.jpg" alt="Punjab Map" class="punjab-map">
+                
+                <!-- All 23 Districts -->
+                <div class="district" style="top:25%; left:55%;" data-district="amritsar">Amritsar</div>
+                <div class="district" style="top:20%; left:50%;" data-district="ludhiana">Ludhiana</div>
+                <div class="district" style="top:35%; left:40%;" data-district="jalandhar">Jalandhar</div>
+                <div class="district" style="top:50%; left:35%;" data-district="patiala">Patiala</div>
+                <div class="district" style="top:40%; left:45%;" data-district="gurdaspur">Gurdaspur</div>
+                <div class="district" style="top:60%; left:30%;" data-district="firozpur">Firozpur</div>
+                <div class="district" style="top:45%; left:50%;" data-district="kapurthala">Kapurthala</div>
+                <div class="district" style="top:30%; left:60%;" data-district="hoshiarpur">Hoshiarpur</div>
+                <div class="district" style="top:55%; left:45%;" data-district="bathinda">Bathinda</div>
+                <div class="district" style="top:65%; left:40%;" data-district="moga">Moga</div>
+                <div class="district" style="top:70%; left:50%;" data-district="faridkot">Faridkot</div>
+                <div class="district" style="top:25%; left:40%;" data-district="pathankot">Pathankot</div>
+                <div class="district" style="top:60%; left:55%;" data-district="sangrur">Sangrur</div>
+                <div class="district" style="top:35%; left:60%;" data-district="tarn-taran">Tarn Taran</div>
+                <div class="district" style="top:50%; left:60%;" data-district="barnala">Barnala</div>
+                <div class="district" style="top:70%; left:25%;" data-district="fazilka">Fazilka</div>
+                <div class="district" style="top:70%; left:37%;" data-district="muktsar">Muktsar</div>
+                <div class="district" style="top:65%; left:65%;" data-district="mansa">Mansa</div>
+                <div class="district" style="top:40%; left:60%;" data-district="rupnagar">Rupnagar</div>
+                <div class="district" style="top:55%; left:70%;" data-district="sas-nagar">SAS Nagar</div>
+                <div class="district" style="top:30%; left:40%;" data-district="batala">Batala</div>
+                <div class="district" style="top:45%; left:65%;" data-district="fatehgarh">Fatehgarh Sahib</div>
+                <div class="district" style="top:75%; left:45%;" data-district="nawanshahr">Shahid Bhagat Singh Nagar</div>
+                
+                <!-- All District Tooltips -->
+                <div id="amritsar-tooltip" class="tooltip">
+                    <img src="https://1.bp.blogspot.com/-nHp7gk1eAWk/U7xJ1jbxxiI/AAAAAAABzNc/i3ZGOfPTwjU/s1600/DSC_0430.JPG" alt="Amritsari Kulcha">
+                    <h3>Amritsari Kulcha</h3>
+                    <p>Fluffy leavened bread stuffed with spiced potatoes and onions, traditionally baked in tandoor and served with chole (chickpea curry). A staple breakfast in Amritsar.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Kasuri Methi</li>
+                            <li>Ajwain</li>
+                            <li>Garam Masala</li>
+                            <li>Coriander</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ludhiana-tooltip" class="tooltip">
+                    <img src="https://curryfoodie.com/wp-content/uploads/2020/06/Curry-Foodies-Lubna-Chicken-Tandoori-1280x853.jpg" alt="Tandoori Chicken">
+                    <h3>Tandoori Chicken</h3>
+                    <p>Chicken marinated in yogurt and spices, cooked in clay oven (tandoor) giving it a distinctive smoky flavor. Ludhiana's version is particularly rich and flavorful.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Kashmiri Red Chili</li>
+                            <li>Ginger-Garlic</li>
+                            <li>Mustard Oil</li>
+                            <li>Lemon Juice</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="jalandhar-tooltip" class="tooltip">
+                    <img src="https://www.ruchiskitchen.com/wp-content/uploads/2021/01/Sarson-ka-saag-5.jpg" alt="Sarson ka Saag">
+                    <h3>Sarson ka Saag</h3>
+                    <p>Mustard greens cooked with spices and butter, traditionally served with makki di roti (cornbread). Jalandhar's version is known for its perfect balance of flavors.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Mustard Seeds</li>
+                            <li>Green Chilies</li>
+                            <li>Asafoetida</li>
+                            <li>Garlic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="patiala-tooltip" class="tooltip">
+                    <img src="https://recipes.timesofindia.com/photo/53110729.cms?imgsize=160019" alt="Patiala Shahi Paneer">
+                    <h3>Patiala Shahi Paneer</h3>
+                    <p>Rich and creamy cottage cheese curry with a royal touch of cream and dry fruits. This dish reflects the royal heritage of Patiala with its luxurious ingredients.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Shahi Jeera</li>
+                            <li>Cardamom</li>
+                            <li>Nutmeg</li>
+                            <li>Bay Leaf</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="gurdaspur-tooltip" class="tooltip">
+                    <img src="https://www.cookwithmanali.com/wp-content/uploads/2020/04/Punjabi-Kadhi-Recipe-676x1024.jpg" alt="Kadhi Pakora">
+                    <h3>Kadhi Pakora</h3>
+                    <p>Yogurt-based curry with deep-fried gram flour dumplings, tempered with spices. Gurdaspur's version has a perfect tangy-sweet balance with crispy pakoras.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Fenugreek Seeds</li>
+                            <li>Cumin Seeds</li>
+                            <li>Turmeric</li>
+                            <li>Mustard Seeds</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="firozpur-tooltip" class="tooltip">
+                    <img src="https://static.vecteezy.com/system/resources/previews/015/933/617/non_2x/chole-bhature-is-a-north-indian-food-dish-a-combination-of-chana-masala-and-bhatura-or-puri-free-photo.jpg" alt="Chole Bhature">
+                    <h3>Chole Bhature</h3>
+                    <p>Spicy chickpea curry served with deep-fried leavened bread. Firozpur's version is known for its robust flavors and fluffy bhaturas.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Pomegranate Powder</li>
+                            <li>Coriander Powder</li>
+                            <li>Black Tea Leaves</li>
+                            <li>Garam Masala</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kapurthala-tooltip" class="tooltip">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgi-4KaNqJPIybLa9P0NJ1lex9jpLF5SD6X3vP5rTP9oG_C72ZkJDMTdDsaPc4ScbEngnHKr5Q0fjkH8rt-Ek7AYRlLjFaLIR7m1bD85cftcOlaRAPLpglf0R1YE15f6dHwkkDog9k_1R-TmTCginfetQskgKnWuV8ZPWu6SxgTabnjsWWq5FjjaiF1-g/s1920/dal-makhani-recipe.jpeg" alt="Dal Makhani">
+                    <h3>Dal Makhani</h3>
+                    <p>Slow-cooked black lentils with butter and cream, a royal dish from the region. Kapurthala's version is slow-cooked overnight for exceptional flavor.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Black Cardamom</li>
+                            <li>Bay Leaf</li>
+                            <li>Kasuri Methi</li>
+                            <li>Cumin</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="hoshiarpur-tooltip" class="tooltip">
+                    <img src="https://1.bp.blogspot.com/-BUQQLB0GEbI/VN2fwAvMAqI/AAAAAAAAMRY/mGHUHSQWcdc/s1600/punjabi%2Baloo%2Bparatha.JPG" alt="Aloo Paratha">
+                    <h3>Aloo Paratha</h3>
+                    <p>Whole wheat flatbread stuffed with spiced potato mixture, served with butter and pickle. Hoshiarpur's version is known for its perfect crispness.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Amchur</li>
+                            <li>Red Chili Powder</li>
+                            <li>Cumin Powder</li>
+                            <li>Ajwain</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bathinda-tooltip" class="tooltip">
+                    <img src="https://pipingpotcurry.com/wp-content/uploads/2021/11/Besan-burfi-recipe.-Besan-ki-chaki-Piping-Pot-Curry.jpg" alt="Besan Barfi">
+                    <h3>Besan Barfi</h3>
+                    <p>Sweet gram flour fudge made with ghee, sugar and flavored with cardamom. Bathinda's version has a distinct texture and richness.</p>
+                    <div class="spices">
+                        <h4>Key Flavors:</h4>
+                        <ul>
+                            <li>Cardamom</li>
+                            <li>Saffron</li>
+                            <li>Nutmeg</li>
+                            <li>Ghee</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="moga-tooltip" class="tooltip">
+                    <img src="https://shwetainthekitchen.com/wp-content/uploads/2021/05/Sweet-lassi.jpg" alt="Lassi">
+                    <h3>Sweet Lassi</h3>
+                    <p>Refreshing yogurt-based drink, sweetened and sometimes flavored with fruits. Moga's lassi is famously creamy and topped with a thick layer of malai.</p>
+                    <div class="spices">
+                        <h4>Key Flavors:</h4>
+                        <ul>
+                            <li>Cardamom</li>
+                            <li>Rose Water</li>
+                            <li>Saffron</li>
+                            <li>Pistachio</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="faridkot-tooltip" class="tooltip">
+                    <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/12/samosa-recipe.jpg" alt="Punjabi Samosa">
+                    <h3>Punjabi Samosa</h3>
+                    <p>Crispy pastry filled with spiced potatoes and peas, served with chutneys. Faridkot's samosas are larger and spicier than usual.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Fennel Seeds</li>
+                            <li>Coriander Seeds</li>
+                            <li>Mango Powder</li>
+                            <li>Black Pepper</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="pathankot-tooltip" class="tooltip">
+                    <img src="https://www.spiceupthecurry.com/wp-content/uploads/2021/03/rajma-chawal-1.jpg" alt="Rajma Chawal">
+                    <h3>Rajma Chawal</h3>
+                    <p>Red kidney beans curry served with steamed rice, a comfort food of the region. Pathankot's rajma is slow-cooked for hours for maximum flavor.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Cumin</li>
+                            <li>Coriander</li>
+                            <li>Garam Masala</li>
+                            <li>Ginger</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="sangrur-tooltip" class="tooltip">
+                    <img src="https://recipes.timesofindia.com/photo/56097918.cms?imgsize=421800" alt="Makki di Roti">
+                    <h3>Makki di Roti</h3>
+                    <p>Flatbread made from cornmeal, traditionally cooked on clay griddle. Sangrur's version is known for its perfect texture - crisp outside and soft inside.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Corn Flour</li>
+                            <li>Ajwain</li>
+                            <li>Ghee</li>
+                            <li>Salt</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="tarn-taran-tooltip" class="tooltip">
+                    <img src="https://www.funfoodfrolic.com/wp-content/uploads/2020/10/Phirni-3.jpg" alt="Phirni">
+                    <h3>Phirni</h3>
+                    <p>Creamy rice pudding flavored with cardamom and saffron, served chilled in earthen pots. Tarn Taran's phirni has a distinct smoky flavor from the clay pots.</p>
+                    <div class="spices">
+                        <h4>Key Flavors:</h4>
+                        <ul>
+                            <li>Cardamom</li>
+                            <li>Saffron</li>
+                            <li>Rose Water</li>
+                            <li>Pistachio</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="barnala-tooltip" class="tooltip">
+                    <img src="https://www.teaforturmeric.com/wp-content/uploads/2023/01/Kadhi-08.jpg" alt="Pakora Kadhi">
+                    <h3>Pakora Kadhi</h3>
+                    <p>Yogurt-based curry with gram flour dumplings, tempered with spices. Barnala's version has extra crispy pakoras that stay crisp even in the curry.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Fenugreek</li>
+                            <li>Cumin</li>
+                            <li>Mustard Seeds</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="fazilka-tooltip" class="tooltip">
+                    <img src="https://www.cookwithmanali.com/wp-content/uploads/2015/07/Restaurant-Style-Recipe-Paneer-Tikka-500x500.jpg" alt="Paneer Tikka">
+                    <h3>Paneer Tikka</h3>
+                    <p>Marinated cottage cheese grilled in tandoor, served with mint chutney. Fazilka's version uses a special marinade that gives it a unique flavor.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Chaat Masala</li>
+                            <li>Ginger-Garlic</li>
+                            <li>Black Pepper</li>
+                            <li>Mustard Oil</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="muktsar-tooltip" class="tooltip">
+                    <img src="https://1.bp.blogspot.com/--8yyGN5BSEs/X3LEu-vEWpI/AAAAAAAACWs/n2rpKUAIsn8VS_jIj8t_-OH22ZhfJqPlACLcBGAsYHQ/s1575/Amritsari-Pindi-Chole-8.jpg" alt="Pindi Chole">
+                    <h3>Pindi Chole</h3>
+                    <p>Spicy chickpea curry without onion-garlic, originating from Rawalpindi region. Muktsar's version has a distinctive dry texture and robust flavors.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Pomegranate Powder</li>
+                            <li>Black Tea</li>
+                            <li>Dry Ginger</li>
+                            <li>Coriander</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="mansa-tooltip" class="tooltip">
+                    <img src="https://static.vecteezy.com/system/resources/previews/016/585/805/non_2x/sweet-roti-made-out-of-rice-flour-jaggery-and-ghee-gud-ki-roti-gur-ki-roti-jaggery-bhakri-meethi-gud-ki-roti-winter-food-copy-space-free-photo.jpg" alt="Gur ki Roti">
+                    <h3>Gur ki Roti</h3>
+                    <p>Whole wheat flatbread stuffed with jaggery, a winter specialty. Mansa's version uses fresh sugarcane jaggery for a unique sweetness.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Jaggery</li>
+                            <li>Fennel Seeds</li>
+                            <li>Ghee</li>
+                            <li>Whole Wheat</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="rupnagar-tooltip" class="tooltip">
+                    <img src="https://smithakalluraya.com/wp-content/uploads/2019/04/bhindi-masala-recipe.jpg" alt="Bhindi Masala">
+                    <h3>Bhindi Masala</h3>
+                    <p>Okra cooked with onions, tomatoes and Punjabi spices. Rupnagar's version is known for its perfect texture - not too slimy, not too dry.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Amchur</li>
+                            <li>Coriander Powder</li>
+                            <li>Cumin Powder</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="sas-nagar-tooltip" class="tooltip">
+                    <img src="https://www.whiskaffair.com/wp-content/uploads/2019/09/Aloo-Gobi-1-1.jpg" alt="Aloo Gobi"> 
+                    <h3>Aloo Gobi</h3>
+                    <p>Potato and cauliflower stir-fry with Punjabi spices. SAS Nagar's version has a perfect balance of spices that enhances the natural flavors.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Turmeric</li>
+                            <li>Cumin Seeds</li>
+                            <li>Coriander Powder</li>
+                            <li>Garam Masala</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="batala-tooltip" class="tooltip">
+                    <img src="https://www.mirchitales.com/wp-content/uploads/2013/09/Palak-Paneer-Spinach-with-Indian-Cottage-Cheese-3.jpg" alt="Palak Paneer">
+                    <h3>Palak Paneer</h3>
+                    <p>Cottage cheese in spinach gravy, flavored with spices. Batala's version uses fresh spinach and a special blend of spices.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Garlic</li>
+                            <li>Garam Masala</li>
+                            <li>Kasuri Methi</li>
+                            <li>Cumin</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="fatehgarh-tooltip" class="tooltip">
+                    <img src="https://www.cubesnjuliennes.com/wp-content/uploads/2020/02/Matar-Paneer.jpg" alt="Matar Paneer">
+                    <h3>Matar Paneer</h3>
+                    <p>Cottage cheese and peas in spiced tomato-based gravy. Fatehgarh Sahib's version uses fresh green peas when in season.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Cumin</li>
+                            <li>Coriander</li>
+                            <li>Garam Masala</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="nawanshahr-tooltip" class="tooltip">
+                    <img src="https://www.cubesnjuliennes.com/wp-content/uploads/2020/02/Matar-Paneer.jpg" alt="Kadai Paneer">
+                    <h3>Kadai Paneer</h3>
+                    <p>Cottage cheese cooked with bell peppers in kadai masala. Shahid Bhagat Singh Nagar's version has a distinctive smoky flavor.</p>
+                    <div class="spices">
+                        <h4>Key Spices:</h4>
+                        <ul>
+                            <li>Kadai Masala</li>
+                            <li>Ginger</li>
+                            <li>Green Chili</li>
+                            <li>Coriander</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Punjab Food Map | Celebrating Punjabi Cuisine</p>
+            <p>Explore the rich culinary heritage of Punjab</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Page loading animation
+            window.addEventListener('load', function() {
+                const loader = document.querySelector('.loader');
+                setTimeout(function() {
+                    loader.classList.add('hidden');
+                }, 1500);
+            });
+            
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            // Function to position tooltip
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.punjab-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                // Calculate initial position (above the district)
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust if tooltip would go above the map
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                // Adjust if tooltip would go beyond left/right edges
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            // Show tooltip
+            function showTooltip(district) {
+                // Hide current tooltip if any
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                    
+                    // Animate spice items when tooltip appears
+                    const spices = tooltip.querySelectorAll('.spices li');
+                    spices.forEach((spice, index) => {
+                        spice.style.animationDelay = `${index * 0.1}s`;
+                    });
+                }
+            }
+            
+            // Hide tooltip
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            // Add event listeners
+            districts.forEach(district => {
+                // Mouse events for desktop
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                // Touch events for mobile
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        // Clicking the same district hides the tooltip
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        // Clicking a different district shows its tooltip
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            // Close tooltip when clicking anywhere else
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

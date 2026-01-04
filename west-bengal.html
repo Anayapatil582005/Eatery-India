@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>West Bengal's Culinary Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f9f9ff 0%, #f5f5ff 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #FFFFFF, #138808);
+            color: #333;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #138808;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FF9933;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF9933;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://deih43ym53wif.cloudfront.net/victoria-memorial-architectural-monument-museum-kolkata-shutterstock_643469977.jpg_bea19c345c.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #138808;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #138808;
+        }
+        
+        .btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #FF9933;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #138808;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .wb-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #f2faf1;
+        }
+        
+        .wb-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #f7f5f4;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1.5px solid #e6ede6;
+            font-size: 1rem;
+            color: #138808;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+           
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .district:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: #FF9933;
+            box-shadow: 0 4px 10px rgba(255, 153, 51, 0.3);
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #faf7f4;
+            font-size: 1.05rem;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #e9ede9;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #138808;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #FF9933;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #ebffeb;
+            color: #138808;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #FFFFFF, #138808);
+            color: #333;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #FF9933;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .wb-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .wb-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .wb-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .wb-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .wb-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .wb-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .wb-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .wb-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                min-width: 60px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">West Bengal Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Bengal's Culinary Heritage</h1>
+            <p>Explore the rich flavors from the land of Rosogolla and Machher Jhol</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>West Bengal's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="wb-map-container">
+                <img src="C:\Users\anaya patil\Downloads\west-bengal-state-map-administrative-division-india-vector-illustration_601298-19277.avif" alt="West Bengal Map" class="wb-map-img">
+                
+                <!-- Famous Food Districts of West Bengal -->
+                <div class="district" style="top:40%; left:54%;" data-district="kolkata">Kolkata</div>
+                <div class="district" style="top:70%; left:42%;" data-district="hooghly">Hooghly</div>
+                <div class="district" style="top:65%; left:53%;" data-district="nadia">Nadia</div>
+                <div class="district" style="top:15%; left:60%;" data-district="darjeeling">Darjeeling</div>
+                <div class="district" style="top:70%; left:56%;" data-district="murshidabad">Murshidabad</div>
+                <div class="district" style="top:80%; left:48%;" data-district="malda">Malda</div>
+                <div class="district" style="top:20%; left:65%;" data-district="jalpaiguri">Jalpaiguri</div>
+                <div class="district" style="top:75%; left:48%;" data-district="howrah">Howrah</div>
+                <div class="district" style="top:65%; left:40%;" data-district="bardhaman">Bardhaman</div>
+                <div class="district" style="top:75%; left:60%;" data-district="birbhum">Birbhum</div>
+                <div class="district" style="top:60%; left:51%;" data-district="north-24-parganas">North 24 Parganas</div>
+                <div class="district" style="top:55%; left:50%;" data-district="south-24-parganas">South 24 Parganas</div>
+
+                <!-- District Tooltips -->
+                <div id="kolkata-tooltip" class="tooltip">
+                    <img src="https://peekncooksa.blob.core.windows.net/index-recipe/rosogolla4.jpg" alt="Kolkata Rosogolla">
+                    <h3>Rosogolla & Kathi Rolls</h3>
+                    <p>Kolkata is famous for its spongy Rosogollas and flavorful Kathi Rolls, the city's iconic street food.</p>
+                    <div class="spices">
+                        <h4>Key Dishes:</h4>
+                        <ul>
+                            <li>Rosogolla</li>
+                            <li>Kathi Roll</li>
+                            <li>Phuchka</li>
+                            <li>Macher Jhol</li>
+                            <li>Misti Doi</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="hooghly-tooltip" class="tooltip">
+                    <img src="https://i.ytimg.com/vi/y2D2e4dXmIg/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgXShFMA8=&rs=AOn4CLD-dWHBY1qUKKST0GsvYuMfx4_3qA" alt="Hooghly Jalbhara Sandesh">
+                    <h3>Chandannagar Jalbhara</h3>
+                    <p>Water-filled sweet delicacy from Chandannagar, Hooghly that bursts with sweet syrup when bitten.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chhena</li>
+                            <li>Sugar syrup</li>
+                            <li>Rose water</li>
+                            <li>Saffron</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="nadia-tooltip" class="tooltip">
+                    <img src="https://media.istockphoto.com/photos/sandesh-a-bengali-sweet-dish-picture-id469851479?k=20&m=469851479&s=612x612&w=0&h=d3wnPo8ZtcmMWrW9budqY5gbOAYxG4h4bw7RClNzLdw=" alt="Nadia Sar Sandesh">
+                    <h3>Krishnanagar Sar Sandesh</h3>
+                    <p>Delicate cottage cheese sweet from Krishnanagar, Nadia known for its melt-in-mouth texture.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chhena</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Saffron</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="darjeeling-tooltip" class="tooltip">
+                    <img src="https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2024/04/befunky-collage-2024-04-02t164521-1712056528.jpg" alt="Darjeeling Momos">
+                    <h3>Momos & Thukpa</h3>
+                    <p>Steamed dumplings and noodle soup reflecting Darjeeling's Himalayan influences and tea culture.</p>
+                    <div class="spices">
+                        <h4>Key Varieties:</h4>
+                        <ul>
+                            <li>Steamed Momos</li>
+                            <li>Fried Momos</li>
+                            <li>Thukpa</li>
+                            <li>Thenthuk</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="murshidabad-tooltip" class="tooltip">
+                    <img src="https://i0.wp.com/moha-mushkil.com/wp-content/uploads/2020/07/IMG_20200702_081436-scaled.jpg?fit=2048%2C2048&ssl=1" alt="Murshidabad Sitabhog">
+                    <h3>Sitabhog & Mihidana</h3>
+                    <p>Royal sweets from Murshidabad - rice flour-based Sitabhog and fine-grained Mihidana.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice flour</li>
+                            <li>Cottage cheese</li>
+                            <li>Ghee</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="malda-tooltip" class="tooltip">
+                    <img src="https://www.mellownspicy.com/wp-content/uploads/2017/10/Kheer-Kadam-4-606x800.jpg" alt="Malda Kheer Kadam">
+                    <h3>Kheer Kadam</h3>
+                    <p>Sweet balls with kheer (rice pudding) center, a specialty from Malda district.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chhena</li>
+                            <li>Kheer</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="jalpaiguri-tooltip" class="tooltip">
+                    <img src="https://images.mid-day.com/images/images/2024/feb/Kinema_e.jpg" alt="Jalpaiguri Churpee">
+                    <h3>Churpee & Kinema</h3>
+                    <p>Himalayan cheese (Churpee) and fermented soybean dish (Kinema) from Jalpaiguri's tribal cuisine.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Yak milk</li>
+                            <li>Soybeans</li>
+                            <li>Mustard oil</li>
+                            <li>Chilies</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="howrah-tooltip" class="tooltip">
+                    <img src="https://www.awesomecuisine.com/wp-content/uploads/2009/11/jhal-muri.jpg" alt="Howrah Jhalmuri">
+                    <h3>Jhalmuri & Telebhaja</h3>
+                    <p>Spicy puffed rice mix and deep-fried snacks that are Howrah's popular street foods.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Murmura</li>
+                            <li>Mustard oil</li>
+                            <li>Onions</li>
+                            <li>Chilies</li>
+                            <li>Besan</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="bardhaman-tooltip" class="tooltip">
+                    <img src="https://www.indiatravelblog.net/wp-content/uploads/2020/01/archanas-kitchen-1024x523.jpg" alt="Bardhaman Sitabhog">
+                    <h3>Langcha & Mihidana</h3>
+                    <p>Bardhaman's famous deep-fried sweet (Langcha) and fine-grained sweet (Mihidana).</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Chhena</li>
+                            <li>Sugar</li>
+                            <li>Ghee</li>
+                            <li>Cardamom</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="birbhum-tooltip" class="tooltip">
+                    <img src="https://zuranazrecipe.com/wp-content/uploads/2016/07/IMG_8435-copy.jpg" alt="Birbhum Pithe">
+                    <h3>Pithe & Puli</h3>
+                    <p>Traditional rice-based sweets and dumplings made during winter festivals in Birbhum.</p>
+                    <div class="spices">
+                        <h4>Key Varieties:</h4>
+                        <ul>
+                            <li>Patishapta</li>
+                            <li>Dudh Puli</li>
+                            <li>Gokul Pithe</li>
+                            <li>Chitoi Pithe</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="north-24-parganas-tooltip" class="tooltip">
+                    <img src="https://www.licious.in/blog/wp-content/uploads/2020/12/Chingri-Malai-Curry-750x750.jpg" alt="North 24 Parganas Prawn">
+                    <h3>Chingri Macher Malai Curry</h3>
+                    <p>Creamy prawn curry with coconut milk, a signature dish from North 24 Parganas' coastal areas.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Prawns</li>
+                            <li>Coconut milk</li>
+                            <li>Mustard paste</li>
+                            <li>Turmeric</li>
+                            <li>Green chilies</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="south-24-parganas-tooltip" class="tooltip">
+                    <img src="https://pikturenama.com/wp-content/uploads/2020/10/Low-res-Sosrshe-Ilish-8-1080x675.jpg" alt="South 24 Parganas Sorshe Ilish">
+                    <h3>Sorshe Ilish</h3>
+                    <p>Hilsa fish in mustard gravy, the iconic dish of South 24 Parganas' Sundarbans region.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Hilsa fish</li>
+                            <li>Mustard paste</li>
+                            <li>Mustard oil</li>
+                            <li>Green chilies</li>
+                            <li>Turmeric</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 West Bengal Food Map | Celebrating Authentic Bengali Cuisine</p>
+            <p>From sweet Rosogollas to spicy Macher Jhol - experience Bengal's culinary diversity</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.wb-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust position if tooltip goes outside map container
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                // Check for overlapping tooltips
+                if (activeTooltip) {
+                    const activeRect = activeTooltip.getBoundingClientRect();
+                    const activeTop = activeRect.top - mapRect.top;
+                    const activeLeft = activeRect.left - mapRect.left;
+                    
+                    // If new tooltip would overlap with active one, adjust position
+                    if (!(left > activeLeft + activeRect.width || 
+                          left + tooltipRect.width < activeLeft ||
+                          top > activeTop + activeRect.height ||
+                          top + tooltipRect.height < activeTop)) {
+                        // Move the new tooltip to the opposite side
+                        if (top < mapRect.height / 2) {
+                            top = districtRect.bottom - mapRect.top + 10;
+                        } else {
+                            top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                        }
+                    }
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

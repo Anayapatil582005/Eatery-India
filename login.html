@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login | Secure Access</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ---------- your original CSS (kept) ---------- */
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+    body{background:linear-gradient(135deg,#1a2a6c,#2a4d8e,#3a6fd3);display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+    .login-container{width:100%;max-width:420px;background:rgba(255,255,255,0.95);border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.25);overflow:hidden;animation:fadeIn .5s ease-out;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2)}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .login-header{background:linear-gradient(135deg,#1a2a6c,#2a4d8e);color:white;padding:35px 20px;text-align:center;position:relative;overflow:hidden}
+    .login-header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.1)0%,transparent 70%)}
+    .logo{width:70px;height:70px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:28px;backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,0.3);position:relative}
+    .login-header h1{font-size:1.8rem;margin-bottom:8px;font-weight:600;position:relative}
+    .login-header p{opacity:.9;font-size:.95rem;position:relative}
+    .login-form{padding:35px 30px}
+    .input-group{position:relative;margin-bottom:25px}
+    .input-group i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#2a4d8e;font-size:1.1rem;transition:all .3s}
+    input[type="email"],input[type="password"]{width:100%;padding:15px 15px 15px 50px;border:2px solid #e6e9f0;border-radius:12px;font-size:1rem;transition:all .3s;background:#f8f9fc;color:#333}
+    input:focus{border-color:#2a4d8e;outline:none;background:white;box-shadow:0 0 0 3px rgba(42,77,142,0.15)}
+    input:focus + i{color:#1a2a6c}
+    .options{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;font-size:.9rem}
+    .remember{display:flex;align-items:center}
+    .remember input{width:auto;margin-right:8px;accent-color:#2a4d8e}
+    .forgot{color:#2a4d8e;text-decoration:none;font-weight:500;transition:all .2s}
+    .forgot:hover{text-decoration:underline;color:#1a2a6c}
+    .login-btn{background:linear-gradient(135deg,#1a2a6c,#2a4d8e);color:white;border:none;padding:16px;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;width:100%;box-shadow:0 5px 15px rgba(42,77,142,.3);position:relative;overflow:hidden}
+    .login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(42,77,142,.4)}
+    .login-btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:.5s}
+    .login-btn:hover::after{left:100%}
+    .divider{display:flex;align-items:center;margin:25px 0;color:#777}
+    .divider::before,.divider::after{content:"";flex:1;border-bottom:1px solid #e6e9f0}
+    .divider span{padding:0 15px;font-size:.9rem}
+    .social-login{display:flex;justify-content:center;gap:15px;margin-bottom:25px}
+    .social-btn{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f8f9fc;color:#555;text-decoration:none;transition:all .3s;border:1px solid #e6e9f0;font-size:1.1rem}
+    .social-btn:hover{transform:translateY(-3px);box-shadow:0 5px 10px rgba(0,0,0,.1)}
+    .signup{text-align:center;color:#555;font-size:.95rem}
+    .signup a{color:#2a4d8e;text-decoration:none;font-weight:600;transition:all .2s}
+    .signup a:hover{text-decoration:underline;color:#1a2a6c}
+    .message{padding:12px;border-radius:8px;margin-bottom:20px;text-align:center;font-weight:500;display:none}
+    .message.success{background:#d4edda;color:#155724;border:1px solid #c3e6cb}
+    .message.error{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+    @media(max-width:480px){.login-container{border-radius:15px}.login-form{padding:25px 20px}.options{flex-direction:column;gap:15px;align-items:flex-start}}
+    /* ---------- end CSS ---------- */
+  </style>
+</head>
+<body>
+
+  <div class="login-container" role="main" aria-labelledby="loginHeading">
+    <div class="login-header">
+      <div class="logo" aria-hidden="true"><i class="fas fa-user-lock"></i></div>
+      <h1 id="loginHeading">Welcome Back</h1>
+      <p>Sign in to continue to your account</p>
+    </div>
+
+    <div class="login-form">
+      <!-- message area -->
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <!-- NOTE: form has no action because we use fetch by default.
+           If you want non-AJAX fallback, ensure login.php can accept a POST form submit. -->
+      <form id="loginForm" method="POST" novalidate>
+        <div class="input-group">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          <input type="email" id="email" name="email" placeholder="Email Address" required autocomplete="email" autofocus>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-lock" aria-hidden="true"></i>
+          <input type="password" id="password" name="password" placeholder="Password" required autocomplete="current-password">
+        </div>
+
+        <div class="options">
+          <div class="remember">
+            <input type="checkbox" id="remember" name="remember">
+            <label for="remember">Remember me</label>
+          </div>
+          <a href="#" class="forgot">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginButton">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('loginForm');
+      const loginButton = document.getElementById('loginButton');
+      const messageDiv = document.getElementById('message');
+
+      // Helper to show message
+      function showMessage(text, type='error') {
+        messageDiv.className = 'message ' + (type==='success' ? 'success' : 'error');
+        messageDiv.textContent = text;
+        messageDiv.style.display = 'block';
+      }
+
+      // Reset message
+      function hideMessage() {
+        messageDiv.style.display = 'none';
+      }
+
+      // Switch to production endpoint by replacing this variable:
+      // For debugging use: 'login_debug.php' (prints logs); for production use: 'login.php'
+      const ENDPOINT = 'login_debug.php';
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        hideMessage();
+
+        const originalText = loginButton.textContent;
+        loginButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+        loginButton.disabled = true;
+
+        const formData = new FormData(form);
+
+        // Attempt AJAX fetch
+        fetch(ENDPOINT, {
+          method: 'POST',
+          body: formData,
+          credentials: 'same-origin' // include cookies (if any)
+        }).then(async (response) => {
+          // Try to parse JSON; if it fails, read text and display it.
+          const contentType = response.headers.get('Content-Type') || '';
+          if (contentType.includes('application/json')) {
+            return response.json();
+          } else {
+            // not JSON - capture server output to show to user (useful for debugging)
+            const txt = await response.text();
+            return { success: false, message: 'Server response (not JSON): ' + txt };
+          }
+        }).then(data => {
+          if (data && data.success) {
+            showMessage(data.message || 'Login successful!', 'success');
+            loginButton.innerHTML = '<i class="fas fa-check"></i> Success!';
+            loginButton.style.background = 'linear-gradient(135deg,#4CAF50,#45a049)';
+            // redirect if provided
+            setTimeout(() => {
+              window.location.href = data.redirect || 'dashboard.php';
+            }, 900);
+          } else {
+            // show server-provided message (or fallback)
+            showMessage(data.message || 'Invalid credentials.');
+            loginButton.textContent = originalText;
+            loginButton.disabled = false;
+          }
+        }).catch(err => {
+          console.error('Fetch error:', err);
+          // final fallback: try normal form submit to login.php (non-AJAX)
+          // This allows the site to still work if AJAX is blocked.
+          showMessage('Server Error. Attempting fallback submit. If problem persists check login_debug.php logs.');
+          loginButton.textContent = originalText;
+          loginButton.disabled = false;
+
+          // Fallback: submit the form normally to login.php
+          // Note: change URL if your login endpoint is elsewhere.
+          try {
+            const fallbackForm = document.createElement('form');
+            fallbackForm.method = 'POST';
+            fallbackForm.action = 'login.php';
+            // copy form fields
+            const fd = new FormData(form);
+            for (const [k,v] of fd.entries()){
+              const inp = document.createElement('input');
+              inp.type = 'hidden';
+              inp.name = k;
+              inp.value = v;
+              fallbackForm.appendChild(inp);
+            }
+            document.body.appendChild(fallbackForm);
+            fallbackForm.submit();
+          } catch (e) {
+            console.error('Fallback submit failed:', e);
+          }
+        });
+      });
+
+      // accessibility: allow Enter on checkbox label to focus button
+      document.getElementById('remember').addEventListener('keydown', function(e){
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          loginButton.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

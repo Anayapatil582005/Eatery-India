@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharashtra's Culinary Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff9f5 0%, #fff5f0 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #FF671F, #046A38);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFD700;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://tripnxt.com/blog/wp-content/uploads/2020/01/tripnxt_gateway_of_india_mumbai-1536x965.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #FF671F;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #046A38;
+        }
+        
+        .btn:hover {
+            background: #E05C1A;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #FF671F;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #FF671F;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .mh-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #e8e3e1;
+        }
+        
+        .mh-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #f3f5f4;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1.5px solid #efebe9;
+            font-size: 1rem;
+            color: #FF671F;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .district:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: #046A38;
+            box-shadow: 0 4px 10px rgba(4, 106, 56, 0.3);
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #e3e9e6;
+            font-size: 1.05rem;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #f3eeeb;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #FF671F;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #046A38;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #fff0e6;
+            color: #FF671F;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #FF671F, #046A38);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #046A38;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .mh-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .mh-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .mh-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .mh-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .mh-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .mh-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .mh-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .mh-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                min-width: 60px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Maharashtra Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Maharashtra's Culinary Diversity</h1>
+            <p>Explore the vibrant flavors from the land of Vada Pav and Puran Poli</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Maharashtra's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="mh-map-container">
+                <img src="C:\Users\anaya patil\Downloads\maharashtra-state-map-administrative-division-india-vector-illustration_601298-19266.avif" alt="Maharashtra Map" class="mh-map-img">
+                
+                <!-- Famous Food Districts of Maharashtra -->
+                <div class="district" style="top:50%; left:30%;" data-district="mumbai">Mumbai</div>
+                <div class="district" style="top:40%; left:40%;" data-district="pune">Pune</div>
+                <div class="district" style="top:60%; left:40%;" data-district="kolhapur">Kolhapur</div>
+                <div class="district" style="top:45%; left:20%;" data-district="nashik">Nashik</div>
+                <div class="district" style="top:35%; left:65%;" data-district="nagpur">Nagpur</div>
+                <div class="district" style="top:30%; left:54%;" data-district="aurangabad">Aurangabad</div>
+                <div class="district" style="top:35%; left:55%;" data-district="solapur">Solapur</div>
+                <div class="district" style="top:55%; left:20%;" data-district="ratnagiri">Ratnagiri</div>
+                <div class="district" style="top:65%; left:30%;" data-district="satara">Satara</div>
+                <div class="district" style="top:45%; left:50%;" data-district="ahmednagar">Ahmednagar</div>
+                <div class="district" style="top:30%; left:40%;" data-district="thane">Thane</div>
+                <div class="district" style="top:71%; left:19%;" data-district="sangli">Sangli</div>
+                <div class="district" style="top:35%; left:35%;" data-district="jalgaon">Jalgaon</div>
+                <div class="district" style="top:30%; left:30%;" data-district="dhule">Dhule</div>
+                <div class="district" style="top:55%; left:40%;" data-district="amravati">Amravati</div>
+                <div class="district" style="top:50%; left:45%;" data-district="beed">Beed</div>
+                <div class="district" style="top:40%; left:30%;" data-district="gondia">Gondia</div>
+                <div class="district" style="top:30%; left:70%;" data-district="chandrapur">Chandrapur</div>
+
+                <!-- District Tooltips -->
+                <div id="mumbai-tooltip" class="tooltip">
+                    <img src="https://vanitascorner.com/wp-content/uploads/2020/10/Vada-Pav-1024x779.jpg" alt="Mumbai Vada Pav">
+                    <h3>Vada Pav & Street Food</h3>
+                    <p>Mumbai's iconic street food - spicy potato fritter in a bun, along with other favorites like Pav Bhaji and Bhel Puri.</p>
+                    <div class="spices">
+                        <h4>Key Dishes:</h4>
+                        <ul>
+                            <li>Vada Pav</li>
+                            <li>Pav Bhaji</li>
+                            <li>Bhel Puri</li>
+                            <li>Sev Puri</li>
+                            <li>Misal Pav</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="pune-tooltip" class="tooltip">
+                    <img src="https://i.pinimg.com/originals/9c/43/bc/9c43bca3140b2aae20fb5b74b8327b25.jpg" alt="Pune Misal Pav">
+                    <h3>Misal Pav & Bakarwadi</h3>
+                    <p>Pune's famous spicy sprouted bean curry with bread and crunchy savory snack Bakarwadi.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Matki</li>
+                            <li>Pav</li>
+                            <li>Spicy gravy</li>
+                            <li>Farsan</li>
+                            <li>Bakarwadi spices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="kolhapur-tooltip" class="tooltip">
+                    <img src="https://i0.wp.com/kalimirchbysmita.com/wp-content/uploads/2017/05/Tambda-Rassa-04.jpg" alt="Kolhapur Misal">
+                    <h3>Kolhapuri Mutton & Tambda Rassa</h3>
+                    <p>Fiery red mutton curry and spicy chicken curry, signature dishes of Kolhapur's robust cuisine.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Kolhapuri masala</li>
+                            <li>Red chilies</li>
+                            <li>Coconut</li>
+                            <li>Mutton/Chicken</li>
+                            <li>Garlic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="nashik-tooltip" class="tooltip">
+                    <img src="https://passion2cook.com/wp-content/uploads/2023/01/Kanda-Poha-2-1024x576.jpg" alt="Nashik Kanda Poha">
+                    <h3>Kanda Poha & Wine</h3>
+                    <p>Flattened rice with onions and Nashik's famous grape vineyards producing quality wines.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Poha</li>
+                            <li>Onions</li>
+                            <li>Peanuts</li>
+                            <li>Grapes</li>
+                            <li>Wine varieties</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="nagpur-tooltip" class="tooltip">
+                    <img src="https://1.bp.blogspot.com/-g-TcShq1nNc/YPEH1KgZmBI/AAAAAAADjSQ/S9TRYJkrTPkb5lJj_f2AKTc3YWCppCt4ACLcBGAsYHQ/s2048/InShot_20210714_103634295.jpg" alt="Nagpur Saoji">
+                    <h3>Saoji Chicken & Oranges</h3>
+                    <p>Spicy chicken curry with unique masala blend and Nagpur's famous oranges.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Saoji masala</li>
+                            <li>Chicken</li>
+                            <li>Poppy seeds</li>
+                            <li>Dry coconut</li>
+                            <li>Nagpur oranges</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="aurangabad-tooltip" class="tooltip">
+                    <img src="https://images.herzindagi.info/image/2022/Jul/lesser-known-facts-about-mutton-khaliya-in-hindi.jpg" alt="Aurangabad Naan Khaliya">
+                    <h3>Naan Khaliya & Himsagar</h3>
+                    <p>Mughlai-inspired mutton curry with bread and Aurangabad's famous Himsagar mangoes.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Mutton</li>
+                            <li>Wheat flour</li>
+                            <li>Spices</li>
+                            <li>Himsagar mangoes</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="solapur-tooltip" class="tooltip">
+                    <img src="https://ministryofcurry.com/wp-content/uploads/2022/08/Pithla-Bhakri-thali-scaled.jpg" alt="Solapur Pithla Bhakri">
+                    <h3>Pithla Bhakri & Solapuri Chaddar</h3>
+                    <p>Gram flour curry with millet bread and Solapur's famous handwoven blankets.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Besan</li>
+                            <li>Jowar flour</li>
+                            <li>Green chilies</li>
+                            <li>Garlic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ratnagiri-tooltip" class="tooltip">
+                    <img src="https://buyfreshindianmangoes.com/wp-content/uploads/2024/03/Alphonso-Mangoes-1-1170x1170.jpeg" alt="Ratnagiri Alphonso">
+                    <h3>Alphonso Mangoes & Seafood</h3>
+                    <p>World-famous Alphonso mangoes and coastal Konkan seafood specialties from Ratnagiri.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Alphonso mangoes</li>
+                            <li>Prawns</li>
+                            <li>Fish</li>
+                            <li>Coconut</li>
+                            <li>Kokum</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="satara-tooltip" class="tooltip">
+                    <img src="https://www.lifeberrys.com/img/article/kandi-pedha-1-1610713909-lb.jpg" alt="Satara Kandi Pedha">
+                    <h3>Kandi Pedha & Masala Bhat</h3>
+                    <p>Milk-based sweet Kandi Pedha and spicy rice dish Masala Bhat from Satara.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Milk</li>
+                            <li>Sugar</li>
+                            <li>Rice</li>
+                            <li>Spices</li>
+                            <li>Vegetables</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="ahmednagar-tooltip" class="tooltip">
+                    <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2020/11/poha-chivda.jpg" alt="Ahmednagar Shevaya">
+                    <h3>Shevaya & Chivda</h3>
+                    <p>Special vermicelli dishes and crunchy snack Chivda from Ahmednagar.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Wheat vermicelli</li>
+                            <li>Poha</li>
+                            <li>Nuts</li>
+                            <li>Spices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="thane-tooltip" class="tooltip">
+                    <img src="https://aromaticessence.co/wp-content/uploads/2022/08/ukadiche_modak_1-768x1017.jpg" alt="Thane Modak">
+                    <h3>Modak & Ukadiche Modak</h3>
+                    <p>Sweet dumplings offered to Lord Ganesha, especially popular during Ganesh Chaturthi.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Rice flour</li>
+                            <li>Coconut</li>
+                            <li>Jaggery</li>
+                            <li>Cardamom</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="sangli-tooltip" class="tooltip">
+                    <img src="https://i0.wp.com/www.sharmiskitchen.com/wp-content/uploads/2018/08/Basundi.jpg?resize=610%2C915&is-pending-load=1" alt="Sangli Grapes">
+                    <h3>Grapes & Basundi</h3>
+                    <p>Sangli's famous grape vineyards and rich milk dessert Basundi.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Grapes</li>
+                            <li>Milk</li>
+                            <li>Sugar</li>
+                            <li>Cardamom</li>
+                            <li>Nuts</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="jalgaon-tooltip" class="tooltip">
+                    <img src="https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/Banana-Chips.webp?impolicy=slurrp-20210601&width=1200&height=675" alt="Jalgaon Banana">
+                    <h3>Banana & Banana Chips</h3>
+                    <p>Jalgaon is known as the banana capital of Maharashtra, producing various banana products.</p>
+                    <div class="spices">
+                        <h4>Key Products:</h4>
+                        <ul>
+                            <li>Bananas</li>
+                            <li>Banana chips</li>
+                            <li>Banana powder</li>
+                            <li>Banana wafers</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="dhule-tooltip" class="tooltip">
+                    <img src="https://www.shutterstock.com/shutterstock/photos/762078424/display_1500/stock-photo-bajra-roti-or-jowar-roti-or-indian-bread-made-using-bajra-or-jowar-served-with-green-chilly-thecha-762078424.jpg" alt="Dhule Bajra Roti">
+                    <h3>Bajra Roti & Thecha</h3>
+                    <p>Traditional pearl millet bread with spicy chili-garlic chutney from Dhule.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Bajra flour</li>
+                            <li>Green chilies</li>
+                            <li>Garlic</li>
+                            <li>Peanuts</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="amravati-tooltip" class="tooltip">
+                    <img src="https://www.sweedesi.com/cdn/shop/products/santra-barfi-shree-heera-sweets-380380_1024x.jpg?v=1674301693" alt="Amravati Santra Barfi">
+                    <h3>Santra Barfi & Orange Products</h3>
+                    <p>Amravati's famous orange-based sweets and other citrus products.</p>
+                    <div class="spices">
+                        <h4>Key Products:</h4>
+                        <ul>
+                            <li>Santra Barfi</li>
+                            <li>Orange marmalade</li>
+                            <li>Orange squash</li>
+                            <li>Fresh oranges</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="beed-tooltip" class="tooltip">
+                    <img src="https://static.vecteezy.com/system/resources/previews/016/286/242/non_2x/kharvas-or-cheek-chik-bari-pis-or-junnu-is-a-sweet-dairy-product-made-from-bovine-colostrum-free-photo.jpg" alt="Beed Kharvas">
+                    <h3>Kharvas & Jowar Roti</h3>
+                    <p>Sweet colostrum pudding and traditional sorghum bread from Beed.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Colostrum milk</li>
+                            <li>Jaggery</li>
+                            <li>Jowar flour</li>
+                            <li>Cardamom</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="gondia-tooltip" class="tooltip">
+                    <img src="https://simplytadka.com/wp-content/uploads/2022/08/motichoor-laddu-4.jpg" alt="Gondia Rice">
+                    <h3>Rice & Chana Dal Ladoo</h3>
+                    <p>Gondia's famous rice varieties and nutritious chickpea flour sweets.</p>
+                    <div class="spices">
+                        <h4>Key Products:</h4>
+                        <ul>
+                            <li>Ambemohar rice</li>
+                            <li>Chana dal ladoo</li>
+                            <li>Poha</li>
+                            <li>Murmura</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="chandrapur-tooltip" class="tooltip">
+                    <img src="https://wbcdn.in/assets/img/uploads/recipe_inline/2018/aug/img_dc0b50c803aae9959f9b4eaf3b1d76dc970a65e7.jpg" alt="Chandrapur Tarri Poha">
+                    <h3>Tarri Poha & Saoji Cuisine</h3>
+                    <p>Spicy flattened rice dish and Chandrapur's version of Saoji cuisine.</p>
+                    <div class="spices">
+                        <h4>Key Ingredients:</h4>
+                        <ul>
+                            <li>Poha</li>
+                            <li>Spicy gravy</li>
+                            <li>Saoji masala</li>
+                            <li>Chicken/Mutton</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Maharashtra Food Map | Celebrating Authentic Maharashtrian Cuisine</p>
+            <p>From spicy Kolhapuri to sweet Puran Poli - experience Maharashtra's culinary diversity</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.mh-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust position if tooltip goes outside map container
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                // Check for overlapping tooltips
+                if (activeTooltip) {
+                    const activeRect = activeTooltip.getBoundingClientRect();
+                    const activeTop = activeRect.top - mapRect.top;
+                    const activeLeft = activeRect.left - mapRect.left;
+                    
+                    // If new tooltip would overlap with active one, adjust position
+                    if (!(left > activeLeft + activeRect.width || 
+                          left + tooltipRect.width < activeLeft ||
+                          top > activeTop + activeRect.height ||
+                          top + tooltipRect.height < activeTop)) {
+                        // Move the new tooltip to the opposite side
+                        if (top < mapRect.height / 2) {
+                            top = districtRect.bottom - mapRect.top + 10;
+                        } else {
+                            top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                        }
+                    }
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                 if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karnataka's Culinary Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffebeb 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #EF3340, #FFD700);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFD700;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://karnatakatourism.org/wp-content/uploads/2020/06/P14-gallery.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #EF3340;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #FFD700;
+        }
+        
+        .btn:hover {
+            background: #D6222E;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #EF3340;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #EF3340;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .karnataka-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #efe9ea;
+        }
+        
+        .karnataka-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #f7f5ec;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1.5px solid #efe8e8;
+            font-size: 1rem;
+            color: #EF3340;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .district:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: #FFD700;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #f6f5f3;
+            font-size: 1.05rem;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #EF3340;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #EF3340;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #FFD700;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #ffebeb;
+            color: #EF3340;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #EF3340, #FFD700);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #FFD700;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .karnataka-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .karnataka-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .karnataka-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .karnataka-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .karnataka-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .karnataka-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .karnataka-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .karnataka-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                min-width: 60px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Karnataka Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Karnataka's Culinary Treasures</h1>
+            <p>Explore the rich flavors from the land of diverse cultures</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Karnataka's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="karnataka-map-container">
+                <img src="/canteen/static/images/karnataka.jpg" alt="Karnataka Map" class="karnataka-map-img">
+                
+                <!-- Most Famous Food Districts of Karnataka -->
+                <div class="district" style="top:40%; left:55%;" data-district="bengaluru">Bengaluru</div>
+                <div class="district" style="top:80%; left:48%;" data-district="mysuru">Mysuru</div>
+                <div class="district" style="top:30%; left:45%;" data-district="udupi">Udupi</div>
+                <div class="district" style="top:25%; left:61%;" data-district="dharwad">Dharwad</div>
+                <div class="district" style="top:35%; left:37%;" data-district="belagavi">Belagavi</div>
+                <div class="district" style="top:45%; left:40%;" data-district="davangere">Davangere</div>
+                <div class="district" style="top:70%; left:60%;" data-district="kodagu">Kodagu</div>
+                <div class="district" style="top:50%; left:30%;" data-district="mandya">Mandya</div>
+                <div class="district" style="top:55%; left:50%;" data-district="vijayapura">Vijayapura</div>
+                <div class="district" style="top:20%; left:60%;" data-district="tumakuru">Tumakuru</div>
+
+<!-- District Tooltips for Famous Food Destinations -->
+<div id="bengaluru-tooltip" class="tooltip">
+    <img src="https://img.freepik.com/premium-photo/traditional-bangalore-masala-dosa-south-indian-food-masala-dosa-picture-photography_1020697-133130.jpg?w=740" alt="Bangalore Masala Dosa">
+    <h3>Bangalore Masala Dosa</h3>
+    <p>Crispy rice-lentil crepe stuffed with spiced potato filling, served with chutneys and sambar.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Rice</li>
+            <li>Urad dal</li>
+            <li>Potatoes</li>
+            <li>Mustard seeds</li>
+            <li>Turmeric</li>
+        </ul>
+    </div>
+</div>
+
+<div id="mysuru-tooltip" class="tooltip">
+    <img src="https://thefoodietravels.com/wp-content/uploads/2023/06/Mysore-Pak-is-a-1.jpg" alt="Mysuru Pak">
+    <h3>Mysore Pak</h3>
+    <p>Rich sweet made from gram flour, sugar and ghee, originating from Mysuru palace kitchens.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Gram flour</li>
+            <li>Sugar</li>
+            <li>Ghee</li>
+            <li>Cardamom</li>
+        </ul>
+    </div>
+</div>
+
+<div id="udupi-tooltip" class="tooltip">
+    <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2013/05/udipi-sambar.jpg" alt="Udupi Sambar">
+    <h3>Udupi Sambar</h3>
+    <p>Signature lentil stew from Udupi temples with a unique blend of vegetables and mild spices.</p>
+    <div class="spices">
+        <h4>Key Spices:</h4>
+        <ul>
+            <li>Toor dal</li>
+            <li>Tamarind</li>
+            <li>Coconut</li>
+            <li>Mustard seeds</li>
+            <li>Curry leaves</li>
+        </ul>
+    </div>
+</div>
+
+<div id="dharwad-tooltip" class="tooltip">
+    <img src="https://traditionallymodernfood.com/wp-content/uploads/2021/10/dharwad-peda-dharwad-pedha-2-500x500.jpeg" alt="Dharwad Peda">
+    <h3>Dharwad Peda</h3>
+    <p>Famous milk-based sweet with a unique texture and taste, originating from Dharwad.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Khova</li>
+            <li>Sugar</li>
+            <li>Cardamom</li>
+            <li>Ghee</li>
+        </ul>
+    </div>
+</div>
+
+<div id="belagavi-tooltip" class="tooltip">
+    <img src="https://indiasweethouse.in/cdn/shop/files/BelgaumKunda.png?v=1718864466" alt="Belagavi Kunda">
+    <h3>Belagavi Kunda</h3>
+    <p>Sweet milk-based dessert cooked for hours until caramelized, a specialty of Belagavi.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Milk</li>
+            <li>Sugar</li>
+            <li>Cardamom</li>
+            <li>Saffron</li>
+            <li>Ghee</li>
+        </ul>
+    </div>
+</div>
+
+<div id="davangere-tooltip" class="tooltip">
+    <img src="https://www.sandyathome.com/wp-content/uploads/2020/03/benne-dosa-recipe.jpg" alt="Davangere Benne Dosa">
+    <h3>Benne Dosa</h3>
+    <p>Buttery, crispy dosa that put Davangere on the culinary map, best served with coconut chutney.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Rice</li>
+            <li>Urad dal</li>
+            <li>Butter</li>
+            <li>Methi seeds</li>
+            <li>Salt</li>
+        </ul>
+    </div>
+</div>
+
+<div id="kodagu-tooltip" class="tooltip">
+    <img src="https://www.ruchikrandhap.com/wp-content/uploads/2014/01/Pandi-Curry-3-1.jpg" alt="Kodagu Pandi Curry">
+    <h3>Pandi Curry</h3>
+    <p>Spicy pork curry with Kodagu's unique spice blend, traditionally served with rice balls.</p>
+    <div class="spices">
+        <h4>Key Spices:</h4>
+        <ul>
+            <li>Pork</li>
+            <li>Kachampuli (vinegar)</li>
+            <li>Red chilies</li>
+            <li>Pepper</li>
+            <li>Coriander seeds</li>
+        </ul>
+    </div>
+</div>
+
+<div id="mandya-tooltip" class="tooltip">
+    <img src="https://www.tomatoblues.com/wp-content/uploads/2022/01/sakkarai-pongal-1.jpg" alt="Mandya Sakkare Pongal">
+    <h3>Sakkare Pongal</h3>
+    <p>Sweet rice dish made with jaggery and ghee, traditionally offered in temples of Mandya.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Rice</li>
+            <li>Moong dal</li>
+            <li>Jaggery</li>
+            <li>Ghee</li>
+            <li>Cashews</li>
+        </ul>
+    </div>
+</div>
+
+<div id="vijayapura-tooltip" class="tooltip">
+    <img src="https://madhurasrecipe.com/wp-content/uploads/2021/05/kharda_mutton_1.jpg" alt="Vijayapura Mutton Curry">
+    <p>Spicy, tangy mutton curry that's a signature dish of Vijayapura's Muslim community.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Mutton</li>
+            <li>Tamarind</li>
+            <li>Garlic</li>
+            <li>Red chilies</li>
+            <li>Coriander</li>
+        </ul>
+    </div>
+</div>
+
+<div id="tumakuru-tooltip" class="tooltip">
+    <img src="https://foodandremedy.com/wp-content/uploads/2017/03/Chiroti-2.jpg" alt="Tumakuru Chiroti">
+    <h3>Chiroti</h3>
+    <p>Flaky, layered sweet pastry dusted with powdered sugar, a festive specialty of Tumakuru.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Maida</li>
+            <li>Rice flour</li>
+            <li>Ghee</li>
+            <li>Sugar</li>
+            <li>Cardamom</li>
+        </ul>
+    </div>
+</div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Karnataka Food Map | Celebrating Authentic Karnataka Cuisine</p>
+            <p>From North Karnataka's spicy flavors to Udupi's temple food - experience Karnataka's diversity</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.karnataka-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust position if tooltip goes outside map container
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                // Check for overlapping tooltips
+                if (activeTooltip) {
+                    const activeRect = activeTooltip.getBoundingClientRect();
+                    const activeTop = activeRect.top - mapRect.top;
+                    const activeLeft = activeRect.left - mapRect.left;
+                    
+                    // If new tooltip would overlap with active one, adjust position
+                    if (!(left > activeLeft + activeRect.width || 
+                          left + tooltipRect.width < activeLeft ||
+                          top > activeTop + activeRect.height ||
+                          top + tooltipRect.height < activeTop)) {
+                        // Move the new tooltip to the opposite side
+                        if (top < mapRect.height / 2) {
+                            top = districtRect.bottom - mapRect.top + 10;
+                        } else {
+                            top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                        }
+                    }
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

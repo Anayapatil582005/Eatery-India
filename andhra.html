@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andhra Pradesh's Culinary Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5fff5 0%, #ebffeb 100%);
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #138808, #FF9933);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #FF9933;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF9933;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            background: url('https://www.tourmyindia.com/blog/wp-content/uploads/2015/09/Lepakshi-Veerabhadra-Temple.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #138808;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 2px solid #FF9933;
+        }
+        
+        .btn:hover {
+            background: #0E6F06;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border-color: #138808;
+        }
+        
+        .map-section {
+            padding: 3rem 0;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #138808;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .andhra-map-container {
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            border: 2px solid #eceeec;
+        }
+        
+        .andhra-map-img {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+            object-fit: contain;
+            border: 2px solid #f5f3f1;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .district {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            z-index: 10;
+            border: 1.5px solid #f4faf4;
+            font-size: 1rem;
+            color: #138808;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            
+            min-width: 70px;
+            text-align: center;
+        }
+        
+        .district:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: #FF9933;
+            box-shadow: 0 4px 10px rgba(255, 153, 51, 0.3);
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #f0efee;
+            font-size: 1.05rem;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            border: 2px solid #138808;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tooltip img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tooltip h3 {
+            color: #138808;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #e0d6c2;
+            padding-bottom: 0.5rem;
+        }
+        
+        .tooltip p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .spices {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0d6c2;
+        }
+        
+        .spices h4 {
+            font-size: 1.1rem;
+            color: #FF9933;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .spices ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.5rem;
+        }
+        
+        .spices li {
+            background: #ebffeb;
+            color: #138808;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #138808, #FF9933);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 3px solid #FF9933;
+            font-weight: 600;
+        }
+        
+        footer p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .andhra-map-container {
+                max-width: 1000px;
+                min-height: 700px;
+            }
+            
+            .andhra-map-img {
+                min-height: 600px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .andhra-map-container {
+                max-width: 800px;
+                min-height: 600px;
+            }
+            
+            .andhra-map-img {
+                min-height: 500px;
+            }
+            
+            .district {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .tooltip {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 1rem;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .andhra-map-container {
+                padding: 1.5rem;
+                min-height: 500px;
+            }
+            
+            .andhra-map-img {
+                min-height: 400px;
+            }
+            
+            .district {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .tooltip {
+                width: 280px;
+                padding: 1.2rem;
+            }
+            
+            .tooltip img {
+                height: 160px;
+            }
+            
+            .tooltip h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .andhra-map-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+            
+            .andhra-map-img {
+                min-height: 300px;
+            }
+            
+            .district {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                min-width: 60px;
+            }
+            
+            .tooltip {
+                width: 250px;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                top: auto !important;
+                bottom: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Andhra Food Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#map">Districts</a></li>
+                    <li><a href="#">Cuisines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Discover Andhra's Fiery Flavors</h1>
+            <p>Explore the spicy and tangy cuisine from the Kohinoor of India</p>
+            <a href="#map" class="btn">View Food Map</a>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Andhra's Signature Dishes</h2>
+                <p>Hover or tap on districts to discover their culinary specialties</p>
+            </div>
+            
+            <div class="andhra-map-container">
+                <img src="/canteen/static/images/ap.jpg" alt="Andhra Pradesh Map" class="andhra-map-img">
+                <!-- Most Famous Food Districts of Andhra Pradesh -->
+                <div class="district" style="top:35%; left:62%;" data-district="visakhapatnam">Visakhapatnam</div>
+                <div class="district" style="top:50%; left:38%;" data-district="east-godavari">East Godavari</div>
+                <div class="district" style="top:55%; left:36%;" data-district="west-godavari">West Godavari</div>
+                <div class="district" style="top:65%; left:39%;" data-district="krishna">Krishna</div>
+                <div class="district" style="top:70%; left:28%;" data-district="guntur">Guntur</div>
+                <div class="district" style="top:55%; left:19%;" data-district="nellore">Nellore</div>
+                <div class="district" style="top:45%; left:40%;" data-district="chittoor">Chittoor</div>
+                <div class="district" style="top:70%; left:38%;" data-district="tirupati">Tirupati</div>
+
+<!-- District Tooltips for Famous Food Destinations -->
+<div id="visakhapatnam-tooltip" class="tooltip">
+    <img src="https://b.zmtcdn.com/data/pictures/chains/1/21053981/5f048d237af0ea9079b0f34940d4ca9a.jpeg" alt="Visakhapatnam Royal Biryani">
+    <h3>Vizag Royal Biryani</h3>
+    <p>Fragrant biryani with a unique blend of spices, influenced by the port city's diverse culture.</p>
+    <div class="spices">
+        <h4>Key Spices:</h4>
+        <ul>
+            <li>Basmati rice</li>
+            <li>Chicken/Mutton</li>
+            <li>Mint</li>
+            <li>Coriander</li>
+            <li>Special biryani masala</li>
+        </ul>
+    </div>
+</div>
+
+<div id="east-godavari-tooltip" class="tooltip">
+    <img src="https://as2.ftcdn.net/v2/jpg/03/28/56/39/1000_F_328563977_oRpmynYQXLzCGi3AB6D85H5HWTTbciPG.jpg" alt="East Godavari Pootharekulu">
+    <h3>Pootharekulu</h3>
+    <p>Delicate paper-thin sweet made with rice starch, sugar and ghee, a specialty of East Godavari.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Rice starch</li>
+            <li>Powdered sugar</li>
+            <li>Ghee</li>
+            <li>Cardamom</li>
+            <li>Dry fruits</li>
+        </ul>
+    </div>
+</div>
+
+<div id="west-godavari-tooltip" class="tooltip">
+    <img src="https://www.southindianfoods.in/gallery/ulava-charu.jpg" alt="West Godavari Ulava Charu">
+    <h3>Ulava Charu</h3>
+    <p>Spicy horse gram soup flavored with tamarind and spices, a staple in West Godavari households.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Horse gram</li>
+            <li>Tamarind</li>
+            <li>Garlic</li>
+            <li>Red chilies</li>
+            <li>Cumin</li>
+        </ul>
+    </div>
+</div>
+
+<div id="krishna-tooltip" class="tooltip">
+    <img src="https://vellankifoods.com/cdn/shop/products/gongura_pickle_2.jpg?v=1680180278" alt="Krishna Gongura Pickle">
+    <h3>Gongura Pickle</h3>
+    <p>Tangy and spicy sorrel leaves pickle that's a signature of Krishna district's cuisine.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Gongura leaves</li>
+            <li>Red chilies</li>
+            <li>Mustard seeds</li>
+            <li>Fenugreek</li>
+            <li>Oil</li>
+        </ul>
+    </div>
+</div>
+
+<div id="guntur-tooltip" class="tooltip">
+    <img src="https://i0.wp.com/kitchenflavours.net/wp-content/uploads/2015/04/Andhra-Style-Mirchi-Bajji.jpg?w=666&ssl=1" alt="Guntur Mirchi Bajji">
+    <h3>Guntur Mirchi Bajji</h3>
+    <p>Fiery chili fritters made with Guntur's famous red chilies, a popular street food.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Guntur red chilies</li>
+            <li>Besan flour</li>
+            <li>Rice flour</li>
+            <li>Ajwain</li>
+            <li>Oil</li>
+        </ul>
+    </div>
+</div>
+
+<div id="nellore-tooltip" class="tooltip">
+    <img src="https://www.kannammacooks.com/wp-content/uploads/Nellore-chepala-pulusu-andhra-fish-curry-recipe-1-3.jpg" alt="Nellore Chepala Pulusu">
+    <h3>Nellore Chepala Pulusu</h3>
+    <p>Special fish curry with a distinct flavor profile from Nellore's coastal cuisine.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Fish</li>
+            <li>Tamarind</li>
+            <li>Garlic</li>
+            <li>Fenugreek</li>
+            <li>Red chilies</li>
+        </ul>
+    </div>
+</div>
+
+<div id="chittoor-tooltip" class="tooltip">
+    <img src="https://sitarafoods.com/wp-content/uploads/2022/07/01-44-768x768.jpg" alt="Chittoor Putharekulu">
+    <h3>Putharekulu</h3>
+    <p>Delicate sweet made with rice paper, sugar and ghee, similar to East Godavari's Pootharekulu.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Rice starch</li>
+            <li>Powdered sugar</li>
+            <li>Ghee</li>
+            <li>Cardamom</li>
+        </ul>
+    </div>
+</div>
+
+<div id="tirupati-tooltip" class="tooltip">
+    <img src="https://i.etsystatic.com/25740582/r/il/ea745f/2839091837/il_1140xN.2839091837_3aly.jpg" alt="Tirupati Laddu">
+    <h3>Tirupati Laddu</h3>
+    <p>Famous sweet offering at Tirumala Temple, made with gram flour, sugar and ghee.</p>
+    <div class="spices">
+        <h4>Key Ingredients:</h4>
+        <ul>
+            <li>Gram flour</li>
+            <li>Sugar</li>
+            <li>Ghee</li>
+            <li>Cardamom</li>
+            <li>Cashews</li>
+        </ul>
+    </div>
+</div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Andhra Food Map | Celebrating Authentic Andhra Cuisine</p>
+            <p>From coastal seafood to Rayalaseema's spicy curries - experience Andhra's culinary diversity</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const districts = document.querySelectorAll('.district');
+            let activeTooltip = null;
+            
+            function positionTooltip(tooltip, district) {
+                const districtRect = district.getBoundingClientRect();
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const mapContainer = document.querySelector('.andhra-map-container');
+                const mapRect = mapContainer.getBoundingClientRect();
+                
+                let top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                let left = districtRect.left - mapRect.left + (districtRect.width / 2) - (tooltip.offsetWidth / 2);
+                
+                // Adjust position if tooltip goes outside map container
+                if (top < 10) {
+                    top = districtRect.bottom - mapRect.top + 10;
+                }
+                
+                if (left < 10) {
+                    left = 10;
+                } else if (left + tooltip.offsetWidth > mapRect.width - 10) {
+                    left = mapRect.width - tooltip.offsetWidth - 10;
+                }
+                
+                // Check for overlapping tooltips
+                if (activeTooltip) {
+                    const activeRect = activeTooltip.getBoundingClientRect();
+                    const activeTop = activeRect.top - mapRect.top;
+                    const activeLeft = activeRect.left - mapRect.left;
+                    
+                    // If new tooltip would overlap with active one, adjust position
+                    if (!(left > activeLeft + activeRect.width || 
+                          left + tooltipRect.width < activeLeft ||
+                          top > activeTop + activeRect.height ||
+                          top + tooltipRect.height < activeTop)) {
+                        // Move the new tooltip to the opposite side
+                        if (top < mapRect.height / 2) {
+                            top = districtRect.bottom - mapRect.top + 10;
+                        } else {
+                            top = districtRect.top - mapRect.top - tooltip.offsetHeight - 10;
+                        }
+                    }
+                }
+                
+                tooltip.style.top = top + 'px';
+                tooltip.style.left = left + 'px';
+            }
+            
+            function showTooltip(district) {
+                if (activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                }
+                
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip) {
+                    positionTooltip(tooltip, district);
+                    tooltip.style.display = 'block';
+                    activeTooltip = tooltip;
+                }
+            }
+            
+            function hideTooltip(district) {
+                const districtId = district.getAttribute('data-district');
+                const tooltip = document.getElementById(`${districtId}-tooltip`);
+                
+                if (tooltip && tooltip === activeTooltip) {
+                    tooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            }
+            
+            districts.forEach(district => {
+                district.addEventListener('mouseenter', () => showTooltip(district));
+                district.addEventListener('mouseleave', () => hideTooltip(district));
+                
+                district.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const districtId = e.target.getAttribute('data-district');
+                    const tooltip = document.getElementById(`${districtId}-tooltip`);
+                    
+                    if (activeTooltip && activeTooltip === tooltip) {
+                        activeTooltip.style.display = 'none';
+                        activeTooltip = null;
+                    } else {
+                        showTooltip(e.target);
+                    }
+                });
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('district') && 
+                    !e.target.closest('.tooltip') &&
+                    activeTooltip) {
+                    activeTooltip.style.display = 'none';
+                    activeTooltip = null;
+                }
+            });
+            
+            window.addEventListener('resize', () => {
+                if (activeTooltip) {
+                    const districtId = activeTooltip.id.replace('-tooltip', '');
+                    const district = document.querySelector(`[data-district="${districtId}"]`);
+                    if (district) {
+                        positionTooltip(activeTooltip, district);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
